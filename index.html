@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michelle Yang</title>
+<meta name="description" content="Michelle Yang, math and computer science student at Cornell. Projects, experience, and a cherry blossom tree you can shake.">
+<meta name="theme-color" content="#fdeceb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23f6b3c2' stroke='%23d4577a' stroke-width='.8'%3E%3Cellipse cy='-6' rx='4' ry='5.4'/%3E%3Cellipse cy='-6' rx='4' ry='5.4' transform='rotate(72)'/%3E%3Cellipse cy='-6' rx='4' ry='5.4' transform='rotate(144)'/%3E%3Cellipse cy='-6' rx='4' ry='5.4' transform='rotate(216)'/%3E%3Cellipse cy='-6' rx='4' ry='5.4' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2' fill='%23ffd98a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Gaegu:wght@700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>dialog{display:block!important;position:static!important;margin:2rem auto!important}.close,.poke{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#about">Skip to about</a>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<nav data-box="nav" aria-label="Main">
+  <a href="#home"><i data-draw="petal"></i>home</a>
+  <a href="#about"><i data-draw="petal"></i>about</a>
+  <a href="#experience"><i data-draw="petal"></i>experience</a>
+  <a href="#projects"><i data-draw="petal"></i>projects</a>
+</nav>
+
+<main>
+<section id="home">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hello">
+    <h1><span class="hi">hi, i'm</span> <span class="title big" data-title>michelle</span></h1>
+    <p class="lead">i study math and computer science at cornell, and i like building little worlds: games, oceans, and places to learn.</p>
+    <p class="hand" id="hint" aria-live="polite">go on, shake the tree!</p>
+  </div>
+  <button class="poke" id="poke-tree" aria-label="Shake the cherry blossom tree"></button>
+  <button class="poke" id="poke-house" aria-label="Turn the cottage lights on" aria-pressed="false"></button>
+  <button class="poke" id="poke-michelle" aria-label="Wave to Michelle"></button>
+  <button class="poke" id="poke-dog" aria-label="Pet the little white dog"></button>
+</section>
+
+<section id="about">
+  <h2 class="title" data-title>come inside</h2>
+  <p class="hand">pick something up off the desk</p>
+  <div class="room"><i class="wall" data-draw="room"></i>
+    <div class="desk">
+      <button data-open="note-books"><i data-draw="books"></i><span>school</span></button>
+      <button data-open="note-laptop"><i data-draw="laptop"></i><span>tools</span></button>
+      <button data-open="note-notebook"><i data-draw="notebook"></i><span>classes</span></button>
+      <button data-open="note-teacup"><i data-draw="teacup"></i><span>me</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="title" data-title>where i've been</h2>
+  <div class="branch">
+    <canvas id="branch" aria-hidden="true"></canvas>
+    <ol>
+      <li><article>
+        <p class="when">july to august 2026</p>
+        <h3>Come On Out Japan</h3><p class="role">English Teaching Intern</p>
+        <p>Taught English to 40+ students in Tokyo and Saga, reshaping lessons for very different proficiency levels.</p>
+      </article></li>
+      <li><article>
+        <p class="when">january 2026 to now</p>
+        <h3>Women in Computing at Cornell</h3><p class="role">Girls Who Code Teacher</p>
+        <p>Teaching Python and web development basics to 10+ elementary students through hands-on coding exercises.</p>
+      </article></li>
+      <li><article>
+        <p class="when">january 2026 to now</p>
+        <h3>Association of Computer Science Undergraduates</h3><p class="role">Web Development</p>
+        <p>Led a redesign of the ACSU Link Tree, using user interviews and competitive analysis to find and fix usability issues.</p>
+      </article></li>
+      <li><article>
+        <p class="when">june to november 2024</p>
+        <h3>UCSB Summer Research Academics</h3><p class="role">Research Intern</p>
+        <p>Trained a Support Vector Classifier that detects hate speech with 91% accuracy, and built a Python pipeline scoring about 4,000,000 X (Twitter) posts against moral-foundation values to follow how moral framing shifted over time. Presented at SCCUR, the Southern California Conferences for Undergraduate Research.</p>
+      </article></li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="title" data-title>things i've made</h2>
+  <p class="hand">open a page from my sketchbook</p>
+  <div class="line">
+    <canvas id="string" aria-hidden="true"></canvas>
+    <button class="page" data-open="p-yomikaki" data-box="page"><i data-draw="yomikaki"></i><b>Yomikaki</b><span>a cozy place to read Japanese</span></button>
+    <button class="page" data-open="p-harbor" data-box="page"><i data-draw="harbor"></i><b>Chiikawa Harbor</b><span>a 3D boat ride on a stormy sea</span></button>
+    <button class="page" data-open="p-cat" data-box="page"><i data-draw="catstronaut"></i><b>Catstronaut</b><span>a cat who bounces into space</span></button>
+    <button class="page" data-open="p-anagrams" data-box="page"><i data-draw="anagrams"></i><b>Anagrams</b><span>a word game written in OCaml</span></button>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <canvas id="dusk" aria-hidden="true"></canvas>
+  <div class="bye">
+    <h2 class="title light" data-title>come say hi</h2>
+    <p>thanks for wandering by. the dog is asleep, but i'd love to hear from you.</p>
+    <p class="links"><a href="mailto:my568@cornell.edu">my568@cornell.edu</a><a href="https://github.com/micheee568">github.com/micheee568</a></p>
+  </div>
+</footer>
+
+<!-- notes from the desk -->
+<dialog id="note-books" aria-labelledby="t1"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t1">Cornell University</h3>
+  <p>B.A. in Mathematics &amp; Computer Science<br>Ithaca, New York</p><p>GPA 3.7<br>Graduating May 2029 (expected)</p>
+</div></dialog>
+<dialog id="note-laptop" aria-labelledby="t2"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t2">What I build with</h3>
+  <h4>Languages</h4><p>Java, Python, JavaScript, TypeScript, OCaml, SQL, PHP, HTML, CSS, GLSL</p>
+  <h4>Frameworks and libraries</h4><p>React, Node.js, Next.js, Discord.js, AniGraph, Pandas, NumPy, scikit-learn, Matplotlib, Prisma, three.js</p>
+</div></dialog>
+<dialog id="note-notebook" aria-labelledby="t3"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t3">Classes I've taken</h3>
+  <ul><li>Data Structures and Functional Programming</li><li>Algorithms</li><li>Object-Oriented Programming</li><li>Computer Graphics</li><li>Databases</li><li>Discrete Mathematics</li><li>Multivariable Calculus</li><li>Linear Algebra</li><li>Mathematical Analysis</li></ul>
+</div></dialog>
+<dialog id="note-teacup" aria-labelledby="t4"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t4">Hello!</h3>
+  <!-- PLACEHOLDER BIO: Michelle, rewrite this in your own words. -->
+  <p>I'm Michelle, a math and CS student at Cornell. I've animated an ocean, sent a cat to space, and built an app for reading Japanese.</p>
+  <p>I also teach: Python to elementary schoolers, and English in Tokyo and Saga in the summer of 2026.</p>
+  <p class="todo">(placeholder bio, to be rewritten by Michelle)</p>
+</div></dialog>
+
+<!-- sketchbook pages -->
+<dialog id="p-yomikaki" class="wide" aria-labelledby="t5"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><i data-draw="yomikaki"></i>
+  <div><h3 id="t5">Yomikaki</h3><p class="stack">Next.js, TypeScript, Prisma, SQLite, Vitest, Playwright</p>
+  <p>A full-stack app for learning Japanese by reading. Click any word to look it up in context, and save it with one more click.</p>
+  <ul><li>Splits text into words and searches an indexed, 22K-entry JMdict dictionary</li><li>Schedules flashcards with a pure-function, SM-2-style spaced-repetition system and an append-only review history</li><li>Keeps data tidy with a normalized database and concurrency-safe unique constraints</li><li>Ships with 86 unit and integration tests, Playwright end-to-end tests, and GitHub Actions CI</li></ul>
+  <p class="links"><a href="https://github.com/micheee568/yomikaki">code on GitHub</a></p></div>
+</div></dialog>
+<dialog id="p-harbor" class="wide" aria-labelledby="t6"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><i data-draw="harbor"></i>
+  <div><h3 id="t6">Chiikawa Harbor</h3><p class="stack">TypeScript, React, three.js, GLSL, AniGraph</p>
+  <p>A 3D simulation where you steer a little boat around a harbor, from calm water to a full storm.</p>
+  <ul><li>Animates a 40,000-vertex ocean on the GPU with a 4-wave model, mirrored on the CPU for wave-height lookups</li><li>GLSL water with half-resolution planar reflections, Fresnel blending, ripple distortion, and procedural foam</li><li>Toon shading with anti-aliased light bands and rim lighting, plus a procedurally modeled 3D character</li></ul>
+  <p class="links"><a href="https://youtu.be/dJC21aXcQkc">watch the demo</a><a href="https://github.com/micheee568/chiikawaharbor">code on GitHub</a></p></div>
+</div></dialog>
+<dialog id="p-cat" class="wide" aria-labelledby="t7"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><i data-draw="catstronaut"></i>
+  <div><h3 id="t7">Catstronaut</h3><p class="stack">TypeScript, React, AniGraph, SVG</p>
+  <p>A 2D platformer about a cat bouncing up from the lab, through the sky, and into space.</p>
+  <ul><li>Physics-based engine with real-time movement, camera tracking, and collision detection</li><li>Procedurally generated platforms that are guaranteed to be reachable</li><li>A 600-particle pool with ring-buffer allocation, so no particles are allocated while you play</li></ul>
+  <p class="links"><a href="https://youtu.be/HyzKxAcfqYA">watch the demo</a><a href="https://github.com/micheee568/catstronaut">code on GitHub</a></p></div>
+</div></dialog>
+<dialog id="p-anagrams" class="wide" aria-labelledby="t8"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><i data-draw="anagrams"></i>
+  <div><h3 id="t8">Anagrams</h3><p class="stack">OCaml</p>
+  <!-- CHECK: the resume mentions tile dragging and a global cross-device leaderboard; the repo README describes neither. -->
+  <p>An adaptation of the GamePigeon word game: a handful of scrambled letters, 60 seconds, and as many words as you can find.</p>
+  <ul><li>An interactive graphical interface with a live timer and score</li><li>Two modes, with 6 or 7 letters</li><li>Leaderboards that save your best rounds</li></ul>
+  <p class="links"><a href="https://github.com/micheee568/ocamlgrams">code on GitHub</a></p></div>
+</div></dialog>
+
+<script src="js/sketch.js"></script>
+<script src="js/petals.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
