@@ -20,7 +20,7 @@
     'Research Intern': ['研究インターン', '科研实习生'],
     'Trained a Support Vector Classifier that detects hate speech with 91% accuracy, and built a Python pipeline scoring about 4,000,000 X (Twitter) posts against moral-foundation values to follow how moral framing shifted over time. Presented at SCCUR, the Southern California Conferences for Undergraduate Research.': ['ヘイトスピーチを91%の精度で検出するサポートベクター分類器を学習させました。また、約400万件のX（Twitter）投稿を道徳基盤の価値観で採点するPythonパイプラインを構築し、道徳的な語り方の変化を追いました。成果は南カリフォルニア学部生研究会議（SCCUR）で発表しました。', '训练了一个支持向量分类器，检测仇恨言论的准确率达91%；并用Python搭建流程，依据道德基础价值观为约400万条X（Twitter）帖子评分，追踪道德表述随时间的变化。研究成果在南加州本科生研究会议（SCCUR）上发表。'],
     "things i've made": ['つくったもの', '我做的东西'], 'open a page from my sketchbook': ['スケッチブックを開いてみて', '翻开我的速写本'],
-    'a cozy place to read Japanese': ['日本語を読む、心地よい場所', '安心读日语的小天地'], 'a 3D boat ride on a stormy sea': ['嵐の海をゆく3Dの船旅', '暴风海上的3D航行'], 'a cat who bounces into space': ['宇宙まで跳ねていくネコ', '一路蹦到太空的猫'], 'a word game written in OCaml': ['OCamlで書いたことば遊び', '用OCaml写的文字游戏'],
+    'an efficient Japanese reading platform': ['効率よく日本語を読めるプラットフォーム', '高效的日语阅读平台'], 'a 3D boat ride on a stormy sea': ['嵐の海をゆく3Dの船旅', '暴风海上的3D航行'], 'a cat who bounces into space': ['宇宙まで跳ねていくネコ', '一路蹦到太空的猫'], 'a word game written in OCaml': ['OCamlで書いたことば遊び', '用OCaml写的文字游戏'],
     "let's stay connected": ['つながろう！', '保持联系吧'],
     'thanks for stopping by! feel free to reach out~': ['立ち寄ってくれてありがとう！お気軽にご連絡ください〜', '谢谢你来逛逛！欢迎随时联系我～'],
     'close': ['とじる', '关闭'],
