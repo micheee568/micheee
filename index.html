@@ -24,11 +24,18 @@
   <a href="#projects"><i data-draw="petal"></i>projects</a>
 </nav>
 
+<div class="lanterns" role="group" aria-label="Language">
+  <button data-lang="en" lang="en" aria-label="English" aria-pressed="true"><i data-draw="lantern"></i><i data-draw="lanternLit"></i><span>en</span></button>
+  <button data-lang="ja" lang="ja" aria-label="日本語" aria-pressed="false"><i data-draw="lantern"></i><i data-draw="lanternLit"></i><span>日</span></button>
+  <button data-lang="zh-Hans" lang="zh-Hans" aria-label="中文" aria-pressed="false"><i data-draw="lantern"></i><i data-draw="lanternLit"></i><span>中</span></button>
+</div>
+
 <main>
 <section id="home">
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="hello">
-    <h1><span class="hi">hi, i'm</span> <span class="title big" data-title>michelle</span></h1>
+    <h1><span class="hi">hi, i'm</span> <span class="script" id="script"><span class="sr">michelle</span></span></h1>
+    <p class="title kana" id="name" lang="ja" data-title hidden>ミシェル・ヤン</p>
     <p class="lead">i study math and computer science at cornell, and i like building little worlds: games, oceans, and places to learn.</p>
     <p class="hand" id="hint" aria-live="polite">go on, shake the tree!</p>
   </div>
@@ -160,6 +167,8 @@
 <script src="js/characters.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/objects.js"></script>
+<script src="js/lettering.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

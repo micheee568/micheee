@@ -1,7 +1,9 @@
 :root {
   --paper: #fff3ef; --ink: #4b2938; --soft: #7d4f61; --rose: #b0385f;
-  --hand: "Gaegu", "Klee One", cursive; --body: "Klee One", "Hiragino Maru Gothic ProN", cursive;
+  --title: "Cherry Bomb One", "Gaegu", cursive; --hand: "Gaegu", "Klee One", cursive; --body: "Klee One", "Hiragino Maru Gothic ProN", cursive;
 }
+:root:lang(ja) { --title: "Mochiy Pop One", cursive; --hand: "Yomogi", "Klee One", cursive; }
+:root:lang(zh) { --title: "ZCOOL KuaiLe", "Kaiti SC", KaiTi, cursive; --hand: "ZCOOL KuaiLe", "Kaiti SC", KaiTi, cursive; --body: "Kaiti SC", STKaiti, KaiTi, "Noto Serif SC", serif; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 1rem; background: var(--paper); overflow-x: clip; }
 body { margin: 0; color: var(--ink); font: 400 1.0625rem/1.65 var(--body); overflow-x: clip;
@@ -26,15 +28,30 @@ canvas { display: block; }
 [data-draw] canvas { width: 100%; height: auto; }
 
 nav[data-box] { position: fixed; z-index: 30; top: .9rem; right: 1.4rem; display: flex; gap: 1.3rem; padding: .35rem 1.2rem; }
-nav a { display: flex; align-items: center; gap: .3rem; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .98rem; padding: .3rem 0; }
+nav a { white-space: nowrap; display: flex; align-items: center; gap: .3rem; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .98rem; padding: .3rem 0; }
 nav i { width: 18px; transition: transform .5s; }
 nav a:hover i, nav a.here i { transform: rotate(150deg) scale(1.25); }
 nav a.here { color: var(--rose); }
 
 .hand { font: 700 1.5rem/1.2 var(--hand); color: var(--rose); }
-.title { display: block; font: 400 clamp(2.9rem, 6.4vw, 5rem)/1.1 "Cherry Bomb One", var(--hand); color: transparent; position: relative; width: fit-content; }
+.title { display: block; font: 400 clamp(2.9rem, 6.4vw, 5rem)/1.1 var(--title); color: transparent; position: relative; width: fit-content; }
 .title canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
-.title.big { font-size: clamp(4.2rem, 9.2vw, 8.4rem); line-height: 1; }
+.script { display: block; width: min(106%, 40rem); margin: -.6rem 0 0 -1rem; }
+.script canvas { width: 100%; height: auto; }
+.title.kana { font: 400 clamp(2.1rem, 3.3vw, 3.1rem)/1.2 "Cherry Bomb One", cursive; margin: -.2rem 0 .9rem; }
+
+.title.kana:lang(zh) { font-family: "ZCOOL KuaiLe", "Kaiti SC", KaiTi, cursive; font-size: clamp(2.5rem, 4vw, 3.7rem); }
+.kana[hidden] { display: none; }
+
+.lanterns { position: fixed; z-index: 30; left: 1.3rem; top: 0; display: flex; }
+.lanterns button { position: relative; width: 46px; transform-origin: 50% 0; animation: swing 4.2s ease-in-out infinite alternate; transition: margin .5s, opacity .4s; }
+.lanterns button:nth-child(2) { animation-duration: 3.6s; margin-top: 9px; } .lanterns button:nth-child(3) { animation-duration: 4.8s; }
+.lanterns span { position: absolute; left: 0; right: 0; top: 47%; transform: translateY(-50%); font: 600 1rem/1 "Klee One", sans-serif; }
+.lanterns [data-draw=lanternLit], .lanterns [aria-pressed=true] [data-draw=lantern] { display: none; }
+.lanterns [aria-pressed=true] [data-draw=lanternLit] { display: block; filter: drop-shadow(0 0 9px #ffc561); }
+.lanterns button:hover span { color: var(--rose); }
+.lanterns.tucked:not(:hover, :focus-within) button[aria-pressed=false] { margin-right: -46px; opacity: 0; pointer-events: none; }
+@keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 
 #home { position: relative; height: 100svh; min-height: 620px; overflow: hidden;
   /* a torn-paper bottom edge */
@@ -42,7 +59,7 @@ nav a.here { color: var(--rose); }
   -webkit-mask: var(--edge) bottom/100% 40px no-repeat, linear-gradient(#000, #000) top/100% calc(100% - 39px) no-repeat;
   mask: var(--edge) bottom/100% 40px no-repeat, linear-gradient(#000, #000) top/100% calc(100% - 39px) no-repeat; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hello { position: absolute; z-index: 2; left: max(4.5vw, 1.4rem); top: 31%; width: min(38vw, 560px); pointer-events: none; }
+.hello { position: absolute; z-index: 2; left: max(4.5vw, 1.4rem); top: 21%; width: min(41vw, 600px); pointer-events: none; }
 .hi { display: block; font: 700 clamp(2.1rem, 3.4vw, 3.2rem)/1 var(--hand); color: var(--ink); }
 .lead { font-size: clamp(1.06rem, 1.45vw, 1.3rem); font-weight: 600; max-width: 27em; margin: .6rem 0 1rem; }
 .poke { position: absolute; z-index: 1; border-radius: 40% 45% 20% 25%; -webkit-tap-highlight-color: transparent; }
@@ -106,10 +123,13 @@ footer { position: relative; min-height: 620px; margin-top: 5rem; color: #fff3ea
 .bye p { max-width: 25em; font-size: 1.2rem; font-weight: 600; margin-top: .8rem; text-shadow: 0 0 12px #6d4a7a; }
 .bye a { color: #ffe9bd; }
 
+@media (max-width: 1200px) { .lanterns { position: absolute; } }
 @media (max-width: 1000px) { .line { grid-template-columns: 1fr 1fr; } .page:nth-of-type(n) { margin-top: 0; } }
 @media (max-width: 819px), (max-aspect-ratio: 1/1) { .hello { top: clamp(5.2rem, 15%, 12rem); width: auto; right: 1.4rem; } }
 @media (max-width: 819px) {
-  #home { min-height: 760px; }
+  #home { min-height: 900px; }
+  .lanterns { top: 3.4rem; left: auto; right: .8rem; } .lanterns button { width: 40px; }
+  .script { width: min(100%, 25rem); margin-left: -.5rem; }
   .lead { max-width: 21em; }
   nav[data-box] { right: auto; left: 50%; transform: translateX(-50%); gap: .9rem; padding: .3rem 1rem; top: .6rem; }
   nav a { font-size: .92rem; gap: .15rem; } nav i { width: 14px; }

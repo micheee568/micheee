@@ -138,7 +138,7 @@
     }
     
     wash(d, color, o = {}) {
-      const { a = 1, off = [2, -1.5], base = C.paper, edge = 0.2, pool = C.rose } = o, g = this.c;
+      const { a = 1, off = [2, -1.5], base = C.paper, edge = 0.2, pool = C.rose, bloom = 0.35 } = o, g = this.c;
       for (const s of sample(d)) {
         this.n++;
         const pts = this.wob(s.pts, 1);
@@ -154,7 +154,7 @@
         for (let i = 0; i < 4; i++) {
           const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), q = size * (0.2 + r() * 0.3);
           const gr = g.createRadialGradient(x, y, 0, x, y, q), light = i % 2;
-          gr.addColorStop(0, light ? 'rgba(255,255,255,.35)' : 'rgba(170,80,110,.13)');
+          gr.addColorStop(0, light ? `rgba(255,255,255,${bloom})` : 'rgba(170,80,110,.13)');
           gr.addColorStop(1, light ? 'rgba(255,255,255,0)' : 'rgba(170,80,110,0)');
           g.globalAlpha = a; g.fillStyle = gr; g.fillRect(x0 - 4, y0 - 4, x1 - x0 + 8, y1 - y0 + 8);
         }
@@ -246,6 +246,14 @@
     }
     return {
       w, h, frames,
+      flow(ctx, x, y, i, from, shift) {
+        const im = frames[i % frames.length], full = w + pad * 2, H = h + pad * 2, a = from + pad;
+        ctx.drawImage(im, 0, 0, im.width, a * scale, x - pad, y - pad, full, a);
+        for (let v = a; v < H; v += 4) {
+          const n = Math.min(4.6, H - v);
+          ctx.drawImage(im, 0, v * scale, im.width, n * scale, x - pad + shift((v - a) / (H - a)), y - pad + v, full, n);
+        }
+      },
       draw(ctx, x = 0, y = 0, i = 0) {
         ctx.drawImage(frames[i % frames.length], x - pad, y - pad, w + pad * 2, h + pad * 2);
       }
@@ -254,7 +262,7 @@
 
   window.Sketch = {
     C, Pen, rng, noise, cel, tooth, move, oval, box, fluff, petalPath,
-    dpr: () => Math.min(2, window.devicePixelRatio || 1),
+    sample, dpr: () => Math.min(2, window.devicePixelRatio || 1),
     calm: matchMedia('(prefers-reduced-motion: reduce)').matches
   };
 })();

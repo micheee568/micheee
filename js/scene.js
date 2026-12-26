@@ -140,7 +140,25 @@
   const hero = (function () {
     const cv = document.getElementById('scene'), ctx = cv.getContext('2d'), wrap = document.getElementById('home');
     let W, H, s, tx, ty, view, art, key = '', landed = [];
-    const st = { shake: 0, lit: 0, litTo: 0, wave: 0, waveTo: 0, waveEnd: 0, happy: 0, hop: 0, nextBlink: 2, gx: 0, gy: 0 };
+    const st = { shake: 0, lit: 0, litTo: 0, wave: 0, waveTo: 0, waveEnd: 0, happy: 0, nextBlink: 2, gx: 0, gy: 0, tilt: 0, act: 'idle', actEnd: 0, nextAct: 0 };
+    const pup = { x: 820, to: 820, dir: 1, walk: false, until: 0, step: 0 }, pupBtn = document.getElementById('poke-dog');
+    let pupHeld = false; pupBtn.addEventListener('pointerenter', () => (pupHeld = true)); pupBtn.addEventListener('pointerleave', () => (pupHeld = false));
+    function act(t, name) { st.act = name; st.actEnd = t + { wave: 3, look: 2.6, bounce: 1.5, dog: 3 }[name]; if (name === 'wave') st.waveEnd = st.actEnd - 0.4; st.nextAct = st.actEnd + 1.6 + Math.random() * 2.6; }
+    function direct(t, dt) {
+      if (calm) return;
+      if (!st.nextAct) { st.nextAct = t + 1.4; st.first = true; pup.until = t + 3.5; }
+      if (t > st.actEnd) st.act = 'idle';
+      if (t > st.nextAct) { const r = Math.random(); act(t, st.first || r < 0.42 ? 'wave' : r < 0.62 ? 'look' : r < 0.8 ? 'bounce' : 'dog'); st.first = false; }
+      if (pup.walk) {
+        if (pupHeld || t < st.happy) { pup.walk = false; pup.until = t + 2.5; }
+        else { const d = dt * 1.05; pup.x += pup.dir * d; pup.step += d * 0.13; if ((pup.to - pup.x) * pup.dir <= 0) { pup.walk = false; pup.until = t + 2.5 + Math.random() * 4; } }
+      } else if (t > pup.until && t > st.happy && !pupHeld) {
+        const lo = Math.max(540, view.x0 + 60), hi = Math.min(1120, view.x1 - 70); let to = pup.x;
+        for (let n = 0; n < 12 && (Math.abs(to - pup.x) < 110 || Math.abs(to - 705) < 92); n++) to = lo + Math.random() * (hi - lo);
+        if (Math.abs(to - pup.x) >= 110) { pup.to = to; pup.dir = Math.sign(to - pup.x); pup.walk = true; } else pup.until = t + 2;
+      }
+      pupBtn.style.transform = `translateX(${((pup.x - 820) * s).toFixed(1)}px)`;
+    }
     function layout() {
       W = wrap.clientWidth; H = wrap.clientHeight;
       const k = dpr(), tall = W < 820 || W < H;
@@ -178,8 +196,12 @@
       st.shake *= Math.pow(0.95, dt); st.lit = ease(st.lit, st.litTo, 0.05 * dt);
       st.wave = ease(st.wave, t < st.waveEnd ? 1 : 0, 0.12 * dt);
       const r = cv.getBoundingClientRect(), m = Petals.mouse, mx = (m.x - r.left - tx) / s, my = (m.y - r.top - ty) / s, on = m.x > -900;
-      st.gx = ease(st.gx, on ? Math.max(-1, Math.min(1, (mx - 705) / 260)) : Math.sin(t * 0.4) * 0.5, 0.08 * dt);
-      st.gy = ease(st.gy, on ? Math.max(-1, Math.min(1, (my - 580) / 220)) : -0.1, 0.08 * dt);
+      direct(t, dt);
+      const aim = { wave: [0, 0, 0.07], look: [0.55, -1, 0.1], bounce: [0, 0, 0], dog: [Math.max(-1, Math.min(1, (pup.x - 705) / 90)), 1, 0] }[st.act];
+      st.tilt = ease(st.tilt, aim ? aim[2] : 0, 0.08 * dt);
+      if (aim) { st.gx = ease(st.gx, aim[0], 0.1 * dt); st.gy = ease(st.gy, aim[1], 0.1 * dt); }
+      else st.gx = ease(st.gx, on ? Math.max(-1, Math.min(1, (mx - 705) / 260)) : Math.sin(t * 0.4) * 0.5, 0.08 * dt);
+      if (!aim) st.gy = ease(st.gy, on ? Math.max(-1, Math.min(1, (my - 580) / 220)) : -0.1, 0.08 * dt);
       CLOUDS.forEach((c, n) => c[4] || cloud(t, i, c[0], c[1], c[2], c[3], n));
       ctx.save(); ctx.translate(1220, 690); ctx.rotate(Math.sin(t * 0.5) * 0.0025 + st.shake * Math.sin(t * 34) * 0.004); art.tree.draw(ctx, -1220, -690, i >> 1); ctx.restore();
       art.house.draw(ctx, 804, 342, i >> 1);
@@ -188,14 +210,15 @@
       if (view.tall) [[view.x0 + 60, view.y0 + 10, 0.95, 0], [view.x0 + 280, view.y0 - 20, 0.75, 2], [view.x1 - 60, view.y0, 1.05, 1], [view.x1 - 290, view.y0 - 30, 0.8, 3]].forEach((c, n) => cloud(t, i, ...c, n + 30));
       else if (view.x0 < -20 || view.y0 < -60) [[view.x0 + 60, view.y0, 0.8, 0], [view.x1 - 100, view.y0, 1.3, 1], [view.x1 - 420, view.y0 - 10, 1.1, 2]].forEach((c, n) => cloud(t, i, ...c, n + 30));
       for (const p of landed) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(p.s, p.s * 0.6); Petals.sprites[p.k].draw(ctx, -14, -14); ctx.restore(); }
-      shadow(705, 750, 62); shadow(820, 754, 44);
+      shadow(705, 750, 62); shadow(pup.x, 754, pup.walk ? 50 : 44);
       if (t > st.nextBlink + 0.14) st.nextBlink = t + 1.8 + Math.random() * 3.5;
-      ctx.save(); ctx.translate(705 - 120 * 0.76, 752 - 352 * 0.76); ctx.scale(0.76, 0.76);
-      art.michelle(ctx, i, { t, gx: st.gx, gy: st.gy, wave: st.wave, blink: t > st.nextBlink, happy: st.wave > 0.5 }); ctx.restore();
+      const spring = st.act === 'bounce' ? Math.abs(Math.sin((st.actEnd - t) * 6.3)) : st.act === 'wave' && st.hopTo > t ? Math.abs(Math.sin((st.hopTo - t) * 6.3)) : 0;
+      ctx.save(); ctx.translate(705 - 120 * 0.76, 752 - 352 * 0.76 - spring * 13); ctx.scale(0.76, 0.76);
+      art.michelle(ctx, i, { t, gx: st.gx, gy: st.gy, wave: st.wave, tilt: st.tilt, hop: spring, blink: t > st.nextBlink, grin: st.wave > 0.3 || st.act === 'bounce', joy: st.act === 'bounce' || (st.act === 'wave' && st.actEnd - t < 1.5 && st.actEnd - t > 0.7) }); ctx.restore();
       const hop = t < st.happy ? Math.abs(Math.sin((st.happy - t) * 7)) * 26 * Math.min(1, st.happy - t) : 0;
-      ctx.save(); ctx.translate(820 - 80 * 0.78, 756 - 148 * 0.78 - hop); ctx.scale(0.78, 0.78);
-      art.dog(ctx, i + 1, { t, gx: st.gx, happy: t < st.happy, blink: Math.sin(t * 1.1) > 0.985 }); ctx.restore();
-      if (t < st.happy) for (let n = 0; n < 3; n++) { const u = ((st.happy - t) * 0.9 + n / 3) % 1; heart(ctx, 800 + n * 24, 640 - (1 - u) * 60, 7, u); }
+      ctx.save(); ctx.translate(pup.x - 80 * 0.78, 756 - 148 * 0.78 - hop); ctx.scale(0.78, 0.78);
+      art.dog(ctx, i + 1, { t, walk: pup.walk, dir: pup.dir, step: pup.step, gx: st.gx, happy: t < st.happy, blink: Math.sin(t * 1.1) > 0.985 }); ctx.restore();
+      if (t < st.happy) for (let n = 0; n < 3; n++) { const u = ((st.happy - t) * 0.9 + n / 3) % 1; heart(ctx, pup.x - 20 + n * 24, 640 - (1 - u) * 60, 7, u); }
       if (st.lit > 0.01) {
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.34 * st.lit; ctx.fillStyle = '#9a6a9c'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
         ctx.save(); ctx.globalAlpha = st.lit; art.lit.draw(ctx, 804, 342); ctx.globalCompositeOperation = 'lighter';
@@ -227,7 +250,8 @@
       el: cv, layout, draw,
       shake() { st.shake = 1; for (const [x, y] of [[960, 180], [1180, 200], [1340, 220], [740, 130]]) Petals.burst(x * s + tx, y * s + ty - scrollY, view.tall ? 9 : 22, 130 * s); },
       light() { st.litTo = st.litTo ? 0 : 1; if (calm) st.lit = st.litTo; return !!st.litTo; },
-      wave(t) { st.waveEnd = t + 2.4; }, pet(t) { st.happy = t + 2.2; }
+      wave(t, hop) { if (calm) return; if (st.act !== 'wave' || hop) act(t, 'wave'); if (hop) st.hopTo = t + 1; }, pet(t) { st.happy = t + 2.2; },
+      get state() { return { act: st.act, wave: st.wave, dog: pup.x, walking: pup.walk }; }
     };
   })();
 

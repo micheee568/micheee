@@ -36,12 +36,13 @@
     }).observe(el);
   }
 
+  const relabel = [];
   function title(el) {
-    const text = el.textContent, light = el.classList.contains('light');
+    let text = el.textContent; const light = el.classList.contains('light');
     el.innerHTML = `<span>${text}</span>`; const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); el.append(cv);
     let frames, start = 0, done = false, last = -1, P = 18;
     function build() {
-      const w = el.offsetWidth, h = el.offsetHeight, k = dpr(), fs = parseFloat(getComputedStyle(el).fontSize), font = `400 ${fs}px "Cherry Bomb One", Gaegu, cursive`;
+      const w = el.offsetWidth, h = el.offsetHeight, k = dpr(); if (!w) { frames = null; return; } const fs = parseFloat(getComputedStyle(el).fontSize), font = `400 ${fs}px ${getComputedStyle(el).fontFamily}`;
       cv.style.cssText = `left:${-P}px;top:${-P}px;width:${w + P * 2}px;height:${h + P * 2}px;max-width:none`; cv.width = (w + P * 2) * k; cv.height = (h + P * 2) * k;
       const m = document.createElement('canvas').getContext('2d'); m.font = font;
       frames = [0, 1, 2].map(v => {
@@ -62,11 +63,13 @@
     const this_ = {
       enter() { if (!start) start = now() + 0.15; if (calm) this.draw(start + 9); },
       draw(t) {
+        if (!frames) return;
         const u = calm ? 1 : Math.max(0, Math.min(1, (t - start) / 1.3)), i = calm ? 0 : Math.floor(t * 3.5) % 3; if (done && i === last) return; last = i; done = u === 1;
         const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.beginPath(); const X = cv.width * u * 1.15; g.moveTo(0, 0); g.lineTo(X, 0); g.lineTo(X - cv.height * 0.35, cv.height); g.lineTo(0, cv.height); g.clip(); g.drawImage(frames[i], 0, 0); g.restore();
       }
     };
     watch(el, this_);
+    relabel.push(() => { text = el.firstElementChild.textContent; build(); start = now(); done = false; if (calm) this_.draw(now()); });
   }
 
   const twig = (() => {
@@ -107,14 +110,23 @@
 
   function layout() { Scene.hero.layout(); Scene.dusk.layout(); twig.layout(); lines(); }
   function wire() {
-    const hint = $('#hint'), say = s => (hint.textContent = s);
+    const hint = $('#hint'); let said = hint.textContent; const say = s => { said = s; hint.textContent = I18n.t(s); };
     $('#poke-tree').onclick = () => { Scene.hero.shake(); say('petal shower! now try the house.'); };
     $('#poke-house').onclick = e => { const on = Scene.hero.light(); e.currentTarget.setAttribute('aria-pressed', on); say(on ? 'someone put the kettle on.' : 'good morning again!'); };
-    $('#poke-michelle').onclick = () => { Scene.hero.wave(now()); say('hello, hello!'); };
+    $('#poke-michelle').onclick = () => { Scene.hero.wave(now(), true); say('hello, hello!'); };
     $('#poke-dog').onclick = () => { Scene.hero.pet(now()); say('best friend made.'); };
     $('#poke-michelle').onpointerenter = () => Scene.hero.wave(now());
     $$('[data-open]').forEach(b => (b.onclick = () => { $('#' + b.dataset.open).showModal(); const r = b.getBoundingClientRect(); Petals.burst(r.left + r.width / 2, r.top + r.height / 3, 12, 60); }));
     $$('dialog').forEach(d => (d.onclick = e => { if (e.target === d || e.target.closest('.close')) d.close(); }));
+    const lamps = $$('.lanterns button');
+    const speak = async l => {
+      if (!(await I18n.set(l))) return;
+      lamps.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === I18n.lang)); say(said);
+      relabel.forEach(f => f()); layout(); if (calm) frame(performance.now());
+    };
+    lamps.forEach(b => (b.onclick = () => { speak(b.dataset.lang); const r = b.getBoundingClientRect(); Petals.burst(r.left + 20, r.top + 50, 10, 50); }));
+    if (I18n.saved !== 'en') speak(I18n.saved);
+    new IntersectionObserver(([e]) => $('.lanterns').classList.toggle('tucked', !e.isIntersecting), { rootMargin: '-30% 0px 0px' }).observe($('#home'));
     const links = $$('nav a'), spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => { const on = a.hash === '#' + e.target.id; a.classList.toggle('here', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }), { rootMargin: '-45% 0px -50%' });
     $$('main section').forEach(s => spy.observe(s));
     let timer; const again = () => { clearTimeout(timer); timer = setTimeout(() => { layout(); if (calm) frame(performance.now()); }, 180); };
@@ -127,13 +139,13 @@
     live.forEach(it => it.draw(t, dt)); if (!calm) Petals.step(t, dt);
   }
   function start() {
-    $$('[data-draw]').forEach(mount); $$('[data-box]').forEach(paper); $$('[data-title]').forEach(title); layout(); wire();
+    $$('[data-draw]').forEach(mount); $$('[data-box]').forEach(paper); $$('[data-title]').forEach(title); I18n.collect(); watch($('#script'), Lettering.mount($('#script'))); layout(); wire();
     watch(Scene.hero.el, Scene.hero); watch(Scene.dusk.el, Scene.dusk); watch($('.branch'), twig);
     if (calm) { // a still picture: redraw only when something is poked or scrolled into view
       const still = () => requestAnimationFrame(() => frame(performance.now())); setTimeout(still, 80); addEventListener('scroll', still, { passive: true }); addEventListener('click', () => { still(); setTimeout(still, 60); });
     } else (function loop(ms) { if (!document.hidden) frame(ms); requestAnimationFrame(loop); })(performance.now());
   }
   const fonts = ['400 40px "Cherry Bomb One"', '700 20px Gaegu', '600 20px "Klee One"'].map(f => document.fonts.load(f, 'michelle'));
-  fonts.push(document.fonts.load('600 20px "Klee One"', '読み書き∑λ∫'));
+  fonts.push(document.fonts.load('600 20px "Klee One"', '読み書き∑λ∫'), document.fonts.load('400 40px "Cherry Bomb One"', 'ミシェル・ヤン'));
   Promise.race([Promise.allSettled(fonts), new Promise(r => setTimeout(r, 2500))]).then(start);
 })();

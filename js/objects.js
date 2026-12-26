@@ -90,11 +90,19 @@
       p.shape(box(790, 176, 104, 84), { fill: '#f6d3a8', w: 2 }); p.text('come', 842, 204, 23, { rot: -0.03 }); p.text('sit a while', 842, 232, 18, { rot: -0.03 }); p.dot(842, 183, 3.5, C.rose);
       p.shape(oval(984, 210, 40), { fill: C.white, w: 2.6 }); p.line('M984 210 L984 184 M984 210 L1003 218', { w: 2.4 }); [[984, 178], [1016, 210], [984, 242], [952, 210]].forEach(([x, y]) => p.dot(x, y, 2.4)); p.blossom(1016, 176, 13, 0.4);
     }],
+    lantern: [60, 78, p => lantern(p, '#fff0e2', C.petalDeep)],
+    lanternLit: [60, 78, p => lantern(p, '#ffd486', '#e08a4a')],
     petal: [26, 26, p => { p.shape(Sketch.petalPath('M0 .95 C-.72 .5 -.72 -.6 -.2 -.95 L0 -.7 L.2 -.95 C.72 -.6 .72 .5 0 .95Z', 13, 13, 12, 0.35), { fill: C.petal, c: C.rose, w: 1.5, wob: 0.5 }); }],
     flower: [90, 90, p => p.blossom(45, 45, 38, 0.25)]
   };
 
  
+  function lantern(p, fill, rib) {
+    p.line('M30 -8 L30 8', { w: 1.8 }); p.shape(box(20, 8, 20, 6), { fill: C.bark, w: 1.4 });
+    p.shape('M20 14 C2 20 0 52 20 60 L40 60 C60 52 58 20 40 14Z', { fill, w: 2.2 });
+    p.line('M9 26 Q30 31 51 26 M6 48 Q30 53 54 48', { w: 1.1, c: rib, passes: 1, a: 0.7 });
+    p.shape(box(20, 60, 20, 5), { fill: C.bark, w: 1.4 }); p.line('M30 65 L30 76 M27 66 L26 74 M33 66 L34 74', { w: 1.5, c: C.rose, passes: 1 });
+  }
   function branch(w, h, x, nodes, scale) {
     let d = `M${x + 60} -20 C${x + 30} 10 ${x} 30 ${x} 80`, y = 80, k = 0;
     const at = v => { if (v < 80) return x; const u = (v - 80) / 150, t = u % 1; return x + (Math.floor(u) % 2 ? 1 : -1) * 72 * t * (1 - t); };
