@@ -57,7 +57,7 @@
       p.wash('M42 222 C110 206 180 214 236 226 C280 234 310 238 338 236 L338 258 L42 258Z', '#f8dfbd', { base: '#f8dfbd' }); p.line('M42 220 Q70 210 98 217 Q128 206 156 215 Q188 208 212 220', { w: 4, c: '#fff' });
       p.shape(fluff(98, 244, 9, 6, 6, 3), { fill: '#f9b8c6', w: 1.3 }); p.line('M136 242 L142 246 M160 236 L165 239', { w: 1.6, c: C.soft, passes: 1 });
       p.line('M212 116 Q218 108 224 115 Q230 107 237 113 M70 122 Q76 115 81 121 Q87 114 93 119', { w: 1.7 });
-      p.line('M340 40 C290 46 210 66 120 48', { w: 8, w1: 2, c: C.bark }); const r = rng(5); for (let i = 0; i < 22; i++) p.blossom(104 + r() * 218, 36 + r() * 40, 8 + r() * 8, i, { fill: i % 3 ? C.petal : '#fff' });
+      p.line('M340 40 C290 46 210 66 120 48', { w: 8, w1: 2, c: C.bark }); [[112, 50, 12], [148, 66, 10], [172, 44, 13], [216, 62, 12], [246, 44, 11], [276, 64, 13]].forEach(([x, y, q], i) => p.blossom(x, y, q, i, { fill: i % 3 ? C.petal : '#fff' }));
       p.line('M190 26 L190 258 M42 98 L338 98', { w: 7, c: '#dba98c', a: 1 }); p.line('M186 26 L186 258 M194 26 L194 258 M42 94 L338 94 M42 102 L338 102', { w: 1.4 });
       const cur = 'M22 14 C34 90 36 130 32 158 C28 200 20 236 14 262 C32 269 50 267 66 259 C62 214 56 180 54 160 C78 120 88 60 90 14Z'; for (const q of [cur, move(cur, 380, 0, 1, 0, -1)]) p.shape(q, { fill: '#fbd9df', hatch: C.petalDeep, h: { ang: 1.5, gap: 12, a: 0.45 } });
       p.shape('M28 154 L58 152 L58 164 L27 166Z', { fill: C.rose, w: 1.6 }); p.shape('M322 152 L352 154 L353 166 L322 164Z', { fill: C.rose, w: 1.6 });
@@ -99,6 +99,31 @@
       p.line('M142 55 L142 26', { w: 2.2 }); p.shape('M143 27 L166 34 L143 42Z', { fill: C.rose, w: 1.5 });
       p.shape('M80 94 L214 92 C208 118 196 132 184 138 L104 138 C92 130 84 114 80 94Z', { fill: '#d98f73', hatch: '#985345', h: { ang: 0.05, gap: 10, a: 0.4 }, w: 2.3 });
       for (let r = 0; r < 3; r++) { const y = 126 + r * 15, o = r * 12; let d = `M4 ${y}`; for (let x = 4; x < 246; x += 28) d += ` Q${x + 8 + o * 0.3} ${y - 12} ${x + 28} ${y}`; p.wash(d + ` L256 176 L4 176Z`, ['#b9dbe0', '#a3cdd6', '#8fbfcc'][r], { base: null, a: 0.85, pool: '#4f8b9c' }); p.line(d, { w: 1.9, c: '#4f8b9c' }); }
+    }],
+    globe: [260, 180, p => {
+      p.shape('M66 142 L194 142 L206 170 L54 170Z', { fill: C.wood, hatch: '#a86e4c', h: { ang: 0.03, gap: 8, a: 0.35 }, w: 2.3 }); p.shape(oval(130, 140, 73, 12), { fill: '#ffd98a', w: 2.1 });
+      const dome = 'M64 136 C38 70 74 12 130 12 C186 12 222 70 196 136 C176 146 84 146 64 136Z';
+      p.shape(dome, { fill: '#dcebf5', w: 0, wash: { pool: '#8fb3dd' } }); p.wash('M66 134 C88 114 172 114 194 134 C174 146 86 146 66 134Z', '#fff', { base: '#fff', edge: 0.08, flat: true }); p.line('M68 132 C90 114 170 114 192 132', { w: 1.5, c: '#8fb3dd' });
+      p.shape(oval(78, 95, 7), { fill: '#fff', w: 1.7 }); p.shape(oval(102, 95, 7), { fill: '#fff', w: 1.7 });
+      p.shape(oval(119, 94, 7), { fill: '#8fbfe6', w: 1.7 }); p.shape(oval(143, 94, 7), { fill: '#8fbfe6', w: 1.7 });
+      p.shape('M162 100 C150 78 154 62 161 62 C168 64 170 82 168 99Z', { fill: '#ffe699', w: 1.7 }); p.shape('M172 99 C172 80 178 62 185 65 C190 70 184 88 178 101Z', { fill: '#ffe699', w: 1.7 });
+      for (const [x, c] of [[90, '#fff'], [131, '#fff'], [170, '#ffe699']]) {
+        p.shape(oval(x, 112, 19, 17), { fill: c, w: 2 }); p.dot(x - 6, 110, 2.1); p.dot(x + 6, 110, 2.1); p.dot(x - 11, 116, 3, '#f7a3ac', 0.75); p.dot(x + 11, 116, 3, '#f7a3ac', 0.75); p.line(`M${x - 4} 115 Q${x - 2} 119 ${x} 115 Q${x + 2} 119 ${x + 4} 115`, { w: 1.3, passes: 1, wob: 0.2 });
+      }
+      p.wash('M118 101 C122 94 140 94 144 101 L131 99Z', '#8fbfe6', { base: null, flat: true });
+      [[92, 44, 3.4], [118, 30, 2.8], [150, 38, 3.6], [176, 58, 3], [78, 70, 2.8], [108, 64, 3.2], [138, 62, 2.6], [128, 80, 2.6], [96, 80, 2.2], [160, 26, 2.2]].forEach(([x, y, r]) => { p.dot(x, y, r + 0.9, '#a9c4e2'); p.dot(x, y, r, '#fff'); });
+      p.line(dome, { w: 2.4 }); p.line('M74 84 C70 58 84 36 102 26', { w: 4, c: '#fff', wob: 0.6 });
+      p.blossom(62, 164, 12, 0.3); p.blossom(200, 160, 9, 0.8, { fill: '#fff' });
+    }],
+    algos: [260, 180, p => {
+      const N = { s: [34, 92], a: [92, 42], b: [94, 140], c: [160, 48], d: [156, 134], t: [222, 90] };
+      const edge = (u, v, o) => p.line(`M${N[u].join(' ')} L${N[v].join(' ')}`, o), plain = { w: 2.2, c: C.soft };
+      edge('s', 'a', plain); edge('a', 'b', plain); edge('a', 'c', plain); edge('b', 'd', plain); edge('c', 'd', plain);
+      for (const [u, v] of [['s', 'b'], ['b', 'c'], ['c', 't']]) { edge(u, v, { w: 9, c: '#f9b8c6', a: 0.9, passes: 1 }); edge(u, v, { w: 2.8, c: C.rose }); }
+      for (let i = 0; i < 4; i++) { const u = 0.2 + i * 0.12, x = 156 + 66 * u, y = 134 - 44 * u; p.line(`M${x} ${y} L${x + 4.6} ${y - 3}`, { w: 2, c: C.soft, passes: 1 }); }
+      [['4', 54, 58], ['2', 56, 126], ['5', 126, 34], ['1', 118, 88], ['7', 125, 150], ['3', 198, 58]].forEach(([n, x, y]) => p.text(n, x, y, 15, { c: C.soft }));
+      for (const [k, c] of [['s', '#ffd98a'], ['a', '#e3ebcd'], ['b', C.petal], ['c', C.petal], ['d', '#d9cbe8'], ['t', '#ffd98a']]) { p.shape(oval(...N[k], 15), { fill: c, w: 2.2 }); p.text(k, N[k][0], N[k][1], 17); }
+      p.shape('M190 118 L198 111 L238 152 L230 160Z', { fill: '#ffd98a', w: 1.9 }); p.shape('M190 118 L184 105 L198 111Z', { fill: '#fdebd7', w: 1.6 }); p.dot(186, 107.5, 2); p.shape('M230 160 L238 152 L246 160 L238 168Z', { fill: C.petalDeep, w: 1.7 });
     }],
     catstronaut: [260, 180, p => {
       for (let i = 0; i < 15; i++) { const x = 14 + p.r() * 232, y = 10 + p.r() * 156, r = 2 + p.r() * 4; p.line(`M${x - r} ${y} L${x + r} ${y} M${x} ${y - r} L${x} ${y + r}`, { w: 1.4, c: '#d99550', passes: 1, wob: 0.3 }); }
@@ -168,11 +193,11 @@
     return cel(w, h, scale, p => {
       const r = rng(77);
       p.line(d, { w: 11, w1: 3, c: C.bark, a: 1, wob: 2 }); p.line(d, { w: 1.8, c: C.barkDark, wob: 3.5 });
-      for (let y = 90; y < h - 60; y += 62) {
+      for (let y = 90; y < h - 60; y += 104) {
         const x = at(y), s = r() < 0.5 ? -1 : 1, l = (26 + r() * 34) * (w < 700 && s > 0 ? 0.45 : 1), ex = x + s * l, ey = y + 34 + r() * 26;
         p.line(`M${x} ${y} Q${x + s * l * 0.8} ${y + 4} ${ex} ${ey}`, { w: 3.4, w1: 1, c: C.bark, a: 1 });
-        p.blossom(ex, ey, 8 + r() * 7, r() * 6, { fill: r() < 0.4 ? '#fff' : C.petal });
-        if (r() < 0.6) p.blossom(x + s * l * 0.55, y + 12, 6 + r() * 5, r() * 6);
+        p.blossom(ex, ey, 11 + r() * 6, r() * 6, { fill: r() < 0.4 ? '#fff' : C.petal });
+        if (r() < 0.25) p.blossom(x + s * l * 0.55, y + 12, 6 + r() * 5, r() * 6);
         else p.shape(move('M0 0 C5 -8 18 -8 24 0 C18 7 5 6 0 0Z', x, y + 20, 0.8, s > 0 ? 0.5 : 2.6), { fill: C.moss, w: 1.2 });
       }
     }, { variants: 1, seed: 78, pad: 24 });

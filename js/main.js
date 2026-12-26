@@ -42,6 +42,8 @@
     el.innerHTML = `<span>${text}</span>`; const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); el.append(cv);
     let frames, start = 0, done = false, last = -1, P = 18;
     function build() {
+      el.style.fontSize = ''; const box = getComputedStyle(el.parentNode), room = el.parentNode.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight);
+      if (el.offsetWidth > room) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * room / el.offsetWidth * 0.98 + 'px';
       const w = el.offsetWidth, h = el.offsetHeight, k = dpr(); if (!w) { frames = null; return; } const fs = parseFloat(getComputedStyle(el).fontSize), font = `400 ${fs}px ${getComputedStyle(el).fontFamily}`;
       cv.style.cssText = `left:${-P}px;top:${-P}px;width:${w + P * 2}px;height:${h + P * 2}px;max-width:none`; cv.width = (w + P * 2) * k; cv.height = (h + P * 2) * k;
       const m = document.createElement('canvas').getContext('2d'); m.font = font;
@@ -72,7 +74,7 @@
     relabel.push(() => { text = el.firstElementChild.textContent; build(); start = now(); done = false; if (calm) this_.draw(now()); });
   }
 
-  const twig = (() => {
+  const twig = $('.branch') && (() => {
     const wrap = $('.branch'), cv = $('#branch'), g = cv.getContext('2d'), items = $$('.branch li'); let art, flower, w, h, x, ys, grown = 0, pops = items.map(() => 0);
     function layout() {
       w = wrap.clientWidth; h = wrap.clientHeight; const k = dpr() > 1.5 ? 1.5 : dpr(); x = innerWidth < 820 ? 30 : w / 2;
@@ -108,20 +110,17 @@
     });
   }
 
-  function layout() { Scene.hero.layout(); Scene.dusk.layout(); twig.layout(); lines(); }
+  function layout() { Scene.hero.layout(); Scene.dusk.layout(); twig && twig.layout(); lines(); }
   function wire() {
-    const hint = $('#hint'); let said = hint.textContent; const say = s => { said = s; hint.textContent = I18n.t(s); };
-    $('#poke-tree').onclick = () => { Scene.hero.shake(); say('petal shower! now try the house.'); };
-    $('#poke-house').onclick = e => { const on = Scene.hero.light(); e.currentTarget.setAttribute('aria-pressed', on); say(on ? 'someone put the kettle on.' : 'good morning again!'); };
-    $('#poke-michelle').onclick = () => { Scene.hero.wave(now(), true); say('hello, hello!'); };
-    $('#poke-dog').onclick = () => { Scene.hero.pet(now()); say('best friend made.'); };
+    $('#poke-michelle').onclick = () => { Scene.hero.wave(now(), true); };
+    $('#poke-dog').onclick = () => { Scene.hero.pet(now()); };
     $('#poke-michelle').onpointerenter = () => Scene.hero.wave(now());
     $$('[data-open]').forEach(b => (b.onclick = () => { $('#' + b.dataset.open).showModal(); const r = b.getBoundingClientRect(); Petals.burst(r.left + r.width / 2, r.top + r.height / 3, 12, 60); }));
     $$('dialog').forEach(d => (d.onclick = e => { if (e.target === d || e.target.closest('.close')) d.close(); }));
     const lamps = $$('.lanterns button');
     const speak = async l => {
       if (!(await I18n.set(l))) return;
-      lamps.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === I18n.lang)); say(said);
+      lamps.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === I18n.lang));
       relabel.forEach(f => f()); layout(); if (calm) frame(performance.now());
     };
     lamps.forEach(b => (b.onclick = () => { speak(b.dataset.lang); const r = b.getBoundingClientRect(); Petals.burst(r.left + 20, r.top + 50, 10, 50); }));
@@ -130,7 +129,7 @@
     const links = $$('nav a'), spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => { const on = a.hash === '#' + e.target.id; a.classList.toggle('here', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); }), { rootMargin: '-45% 0px -50%' });
     $$('main section').forEach(s => spy.observe(s));
     let timer; const again = () => { clearTimeout(timer); timer = setTimeout(() => { layout(); if (calm) frame(performance.now()); }, 180); };
-    addEventListener('resize', again); const ro = new ResizeObserver(again); ['.desk', '.branch', '.line'].forEach(q => ro.observe($(q)));
+    addEventListener('resize', again); const ro = new ResizeObserver(again); ['.desk', '.branch', '.line'].forEach(q => $(q) && ro.observe($(q)));
   }
 
   let prev = 0;
@@ -140,7 +139,7 @@
   }
   function start() {
     $$('[data-draw]').forEach(mount); $$('[data-box]').forEach(paper); $$('[data-title]').forEach(title); I18n.collect(); watch($('#script'), Lettering.mount($('#script'))); layout(); wire();
-    watch(Scene.hero.el, Scene.hero); watch(Scene.dusk.el, Scene.dusk); watch($('.branch'), twig);
+    watch(Scene.hero.el, Scene.hero); watch(Scene.dusk.el, Scene.dusk); twig && watch($('.branch'), twig);
     if (calm) { // a still picture: redraw only when something is poked or scrolled into view
       const still = () => requestAnimationFrame(() => frame(performance.now())); setTimeout(still, 80); addEventListener('scroll', still, { passive: true }); addEventListener('click', () => { still(); setTimeout(still, 60); });
     } else (function loop(ms) { if (!document.hidden) frame(ms); requestAnimationFrame(loop); })(performance.now());

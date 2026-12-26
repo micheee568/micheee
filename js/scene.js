@@ -10,35 +10,30 @@
 
   
   function clusters(scale) {
-    const stamps = [];
-    for (let i = 0; i < 9; i++)
-      stamps.push(cel(44, 44, scale, p => p.blossom(22, 22, 13 + (i % 3) * 3, i * 0.7, { fill: [C.petal, '#fff3f3', C.petalLight][i % 3] }), { variants: 1, seed: 80 + i, pad: 2 }));
-    return [1, 2, 3, 4].map(k => cel(320, 250, scale, p => {
-      const r = rng(k * 9), tint = ['#f8c1ce', '#fbd5dc', '#f4adbf', '#fde6ea'];
-      for (let i = 0; i < 11; i++) {
-        const a = r() * 6.28, q = Math.sqrt(r());
-        const x = 160 + Math.cos(a) * q * 92, y = 125 + Math.sin(a) * q * 60, R = 38 + r() * 26;
-        p.wash(fluff(x, y, R, R * 0.8, 9, 11, r), tint[i % 4], { base: null, a: 0.82, edge: 0.14, off: [0, 0] });
-      }
-      for (let i = 0; i < 16; i++) {
-        const a = r() * 6.28, x = 160 + Math.cos(a) * (95 + r() * 32), y = 125 + Math.sin(a) * (60 + r() * 28), s = 8 + r() * 9;
-        p.line(`M${x - s} ${y} Q${x - s * 0.6} ${y - s * 1.2} ${x} ${y - s * 0.2} Q${x + s * 0.7} ${y - s * 1.1} ${x + s} ${y + 2}`, { w: 1.3, c: C.rose, a: 0.55, passes: 1 });
-      }
-      for (let i = 0; i < 46; i++) {
-        const a = r() * 6.28, q = Math.sqrt(r()), x = 160 + Math.cos(a) * q * 126, y = 125 + Math.sin(a) * q * 90, s = 0.62 + r() * 0.5;
-        p.c.save(); p.c.translate(x + p.v * 0.5, y); p.c.rotate(r() * 6 + p.v * 0.04); p.c.scale(s, s);
-        stamps[Math.floor(r() * 9)].draw(p.c, -22, -22); p.c.restore();
-      }
+    const tint = ['#f9c6d1', '#fbd3db', '#f7bccb', '#fbd0d9'];
+    const spots = [
+      [[104, 92, 21], [142, 112, 15], [226, 158, 18]],
+      [[208, 84, 20], [236, 112, 14], [98, 150, 17], [150, 176, 13]],
+      [[92, 118, 17], [196, 152, 22], [230, 128, 14]],
+      [[176, 82, 17], [120, 146, 21]]
+    ];
+    const folds = [[[176, 96], [120, 158]], [[126, 92], [196, 150]], [[168, 88], [118, 166]], [[108, 98], [206, 146]]];
+    return [0, 1, 2, 3].map(k => cel(320, 250, scale, p => {
+      const r = rng(k * 9 + 4), puff = fluff(160, 125, 108, 72, 8 + (k % 2), 40, r);
+      p.wash(puff, tint[k], { off: [3, -2], edge: 0.1, flat: true });
+      for (let i = 0; i < 7; i++) { const x = 96 + i * 15 + r() * 6, y = 176 + r() * 8 - Math.abs(i - 3) * 2; p.line(`M${x} ${y} L${x + 15} ${y - 17 - r() * 8}`, { w: 2.4, c: C.petalDeep, a: 0.5, passes: 1 }); }
+      p.line(puff, { w: 2.4, c: C.rose, a: 0.8, wob: 1.8 });
+      folds[k].forEach(([x, y]) => p.line(`M${x - 17} ${y} C${x - 14} ${y + 15} ${x + 12} ${y + 16} ${x + 17} ${y - 2}`, { w: 2.2, c: C.rose, a: 0.6, passes: 1 }));
+      spots[k].forEach(([x, y, q], i) => p.blossom(x, y, q, i * 2 + k, { fill: i % 2 ? '#fde4e8' : '#fff' }));
     }, { variants: 2, seed: 40 + k }));
   }
 
   const TRUNK = 'M1138 694 C1174 644 1180 560 1172 480 C1165 420 1140 360 1090 300 L1110 288 C1150 330 1180 360 1196 390 C1200 330 1204 270 1230 190 L1256 196 C1240 280 1236 340 1240 384 C1262 350 1300 310 1352 270 L1364 288 C1312 340 1272 400 1263 470 C1257 560 1268 644 1312 694 C1270 688 1250 700 1226 692 C1196 702 1170 688 1138 694Z';
   function tree(p) {
-    p.line('M1104 298 C1010 215 870 170 710 128 C610 102 520 84 420 74', { w: 17, w1: 3, c: C.bark, a: 1 });
-    p.line('M1104 298 C1010 215 870 170 710 128 C610 102 520 84 420 74', { w: 2, c: C.barkDark, wob: 3 });
+    p.line('M1116 308 C1010 215 870 170 710 128 C610 102 520 84 420 74', { w: 25, w1: 3, c: C.bark, a: 1 });
+    p.line('M1116 308 C1010 215 870 170 710 128 C610 102 520 84 420 74', { w: 2, c: C.barkDark, wob: 3 });
     p.line('M900 178 C850 200 800 226 770 262', { w: 7, w1: 2, c: C.bark, a: 1 });
-    p.line('M640 110 C610 134 590 156 580 186', { w: 5, w1: 1.5, c: C.bark, a: 1 });
-    p.shape(TRUNK, { fill: C.bark, hatch: C.barkDark, h: { ang: 1.45, gap: 8, a: 0.5, w: 1.8 }, c: C.barkDark, w: 2.6, wash: { pool: C.barkDark, edge: 0.35 } });
+    p.shape(TRUNK, { fill: C.bark, hatch: C.barkDark, h: { ang: 1.45, gap: 17, a: 0.4, w: 2 }, c: C.barkDark, w: 2.6, wash: { pool: C.barkDark, edge: 0.35 } });
     ['M1190 480 C1196 560 1192 620 1170 676', 'M1218 420 C1214 520 1222 600 1236 684', 'M1244 470 C1238 560 1250 630 1280 684'].forEach(d => p.line(d, { w: 1.8, c: C.barkDark, a: 0.7 }));
     p.line(oval(1214, 530, 9, 15), { w: 2, c: C.barkDark }); p.line(oval(1214, 531, 4, 8), { w: 1.4, c: C.barkDark });
   }
@@ -107,8 +102,8 @@
     p.line(hill(far, x0 - 60, x1 + 60, y1 + 60), { w: 1.5, c: C.petalDeep, a: 0.6 });
     p.wash(hill(mid, x0 - 60, x1 + 60, y1 + 60), '#dfe3c6', { base: null, a: 0.85, edge: 0.1 });
     p.line(hill(mid, x0 - 60, x1 + 60, y1 + 60), { w: 1.6, c: C.mossDark, a: 0.6 });
-    for (let i = 0; i < 9; i++) { // far-off little trees
-      const x = 60 + i * 74 + p.r() * 30, y = mid(x) + 4, s = 12 + p.r() * 11;
+    for (let i = 0; i < 5; i++) { // far-off little trees
+      const x = 60 + i * 132 + p.r() * 30, y = mid(x) + 4, s = 12 + p.r() * 11;
       p.line(`M${x} ${y} L${x} ${y - s}`, { w: 2, c: C.bark });
       p.shape(fluff(x, y - s * 1.7, s, s * 0.85, 8, 6, p.r), { fill: i % 3 ? C.petal : '#f4b2c2', c: C.rose, w: 1.1 });
     }
@@ -122,25 +117,25 @@
    
     for (let x = 1330; x < x1 + 40; x += 30) p.shape(`M${x} 712 L${x} 664 L${x + 7} 655 L${x + 14} 664 L${x + 14} 712Z`, { fill: C.white, w: 1.7 });
     p.line(`M1322 680 L${x1 + 40} 678 M1322 698 L${x1 + 40} 696`, { w: 3, c: C.soft });
-    tufts(p, x0, x1, y1, 80, '#6f8258');
-    for (let i = 0; i < 26; i++) {
+    tufts(p, x0, x1, y1, 34, '#6f8258');
+    for (let i = 0; i < 11; i++) {
       const x = x0 + p.r() * (x1 - x0), y = ground(x) + 24 + p.r() * (y1 - ground(x) - 24);
       if (x > 780 && x < 1010) continue;
       p.line(`M${x} ${y} L${x + 1} ${y - 13}`, { w: 1.4, c: C.mossDark, passes: 1 });
-      p.blossom(x + 1, y - 15, 5 + p.r() * 3, i, { fill: i % 2 ? '#fff' : C.petal });
+      p.blossom(x + 1, y - 15, 7 + p.r() * 3, i, { fill: i % 2 ? '#fff' : C.petal });
     }
   }
 
   const CLOUDS = [ // x, y, size, kind, layer(0 = behind trunk)
-    [1010, 170, 1.25, 0, 0], [1190, 90, 1.5, 1, 0], [1390, 150, 1.45, 2, 0], [1290, 250, 1.1, 3, 0], [850, 90, 1, 1, 0],
-    [1120, 230, 0.9, 2, 1], [1360, 300, 0.95, 0, 1], [1260, 160, 1.05, 3, 1], [960, 70, 1.05, 3, 1], [890, 185, 0.72, 0, 1],
-    [735, 115, 0.72, 1, 1], [765, 262, 0.36, 3, 1], [605, 80, 0.62, 2, 1], [578, 188, 0.3, 1, 1], [470, 60, 0.5, 0, 1], [1440, 60, 1.2, 1, 1], [1100, 30, 1.2, 0, 1]
+    [1020, 175, 1.15, 0, 0], [1200, 80, 1.5, 1, 0], [1400, 130, 1.45, 2, 0],
+    [1315, 245, 1.05, 3, 1], [1135, 200, 0.9, 1, 1], [885, 100, 0.95, 2, 1], [752, 140, 0.55, 3, 1], [768, 264, 0.36, 3, 1],
+    [588, 88, 0.62, 0, 1], [448, 76, 0.34, 3, 1]
   ];
 
   const hero = (function () {
     const cv = document.getElementById('scene'), ctx = cv.getContext('2d'), wrap = document.getElementById('home');
     let W, H, s, tx, ty, view, art, key = '', landed = [];
-    const st = { shake: 0, lit: 0, litTo: 0, wave: 0, waveTo: 0, waveEnd: 0, happy: 0, nextBlink: 2, gx: 0, gy: 0, tilt: 0, act: 'idle', actEnd: 0, nextAct: 0 };
+    const st = { wave: 0, waveTo: 0, waveEnd: 0, happy: 0, nextBlink: 2, gx: 0, gy: 0, tilt: 0, act: 'idle', actEnd: 0, nextAct: 0 };
     const pup = { x: 820, to: 820, dir: 1, walk: false, until: 0, step: 0 }, pupBtn = document.getElementById('poke-dog');
     let pupHeld = false; pupBtn.addEventListener('pointerenter', () => (pupHeld = true)); pupBtn.addEventListener('pointerleave', () => (pupHeld = false));
     function act(t, name) { st.act = name; st.actEnd = t + { wave: 3, look: 2.6, bounce: 1.5, dog: 3 }[name]; if (name === 'wave') st.waveEnd = st.actEnd - 0.4; st.nextAct = st.actEnd + 1.6 + Math.random() * 2.6; }
@@ -172,28 +167,26 @@
       const b = back.getContext('2d'); b.setTransform(q, 0, 0, q, tx * k, ty * k); b.lineJoin = 'round';
       backdrop(new Pen(b, 3), view); tooth(b, back.width, back.height);
       art = { back, clouds: clusters(q * 1.1), tree: cel(1440, 720, q, tree, { variants: 2, seed: 5 }), house: cel(380, 340, q, cottage, { seed: 6 }),
-        lit: cel(380, 340, q, windowsLit, { variants: 1, seed: 6 }), michelle: Characters.michelle(q * 0.76), dog: Characters.dog(q * 0.78) };
-      landed = landed.slice(-40);
-      if (!landed.length) for (let i = 0; i < 46; i++) { const x = view.x0 + Math.random() * (view.x1 - view.x0); settle(x, ground(x) + 10 + Math.random() * 110); }
-      place('tree', tall ? [1140, 60, 260, 330] : [840, 20, 580, 340]); place('house', [806, 360, 360, 312]); place('michelle', [620, 484, 170, 266]); place('dog', [762, 648, 116, 112]);
+        michelle: Characters.michelle(q * 0.76), dog: Characters.dog(q * 0.78) };
+      landed = landed.slice(-14);
+      if (!landed.length) for (let i = 0; i < 14; i++) { const x = view.x0 + Math.random() * (view.x1 - view.x0); settle(x, ground(x) + 10 + Math.random() * 110); }
+      place('michelle', [620, 484, 170, 266]); place('dog', [762, 648, 116, 112]);
     }
-    function settle(x, y) { landed.push({ x, y, k: Math.floor(Math.random() * 4), r: Math.random() * 7, s: 0.4 + Math.random() * 0.4 }); if (landed.length > 170) landed.shift(); }
+    function settle(x, y) { landed.push({ x, y, k: Math.floor(Math.random() * 4), r: Math.random() * 7, s: 0.4 + Math.random() * 0.4 }); if (landed.length > 60) landed.shift(); }
     function place(id, [x, y, w, h]) {
       const e = document.getElementById('poke-' + id).style;
       e.left = x * s + tx + 'px'; e.top = y * s + ty + 'px'; e.width = w * s + 'px'; e.height = h * s + 'px';
     }
     const ease = (a, b, k) => a + (b - a) * k;
     function cloud(t, i, x, y, z, kind, n) {
-      const j = st.shake * Math.sin(t * 34 + n) * 0.035;
       ctx.save(); ctx.translate(x + Math.sin(t * 0.7 + n) * 5, y + Math.sin(t * 0.9 + n * 2) * 3);
-      ctx.rotate(Math.sin(t * 0.55 + n * 1.3) * 0.028 + j); ctx.scale(z * (n % 2 ? -1 : 1), z);
+      ctx.rotate(Math.sin(t * 0.55 + n * 1.3) * 0.028); ctx.scale(z * (n % 2 ? -1 : 1), z);
       art.clouds[kind].draw(ctx, -160, -125, i); ctx.restore();
     }
     function draw(t, dt) {
       const k = dpr(), q = s * k, i = calm ? 0 : Math.floor(t * 4.5);
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(art.back, 0, 0);
       ctx.setTransform(q, 0, 0, q, tx * k, ty * k);
-      st.shake *= Math.pow(0.95, dt); st.lit = ease(st.lit, st.litTo, 0.05 * dt);
       st.wave = ease(st.wave, t < st.waveEnd ? 1 : 0, 0.12 * dt);
       const r = cv.getBoundingClientRect(), m = Petals.mouse, mx = (m.x - r.left - tx) / s, my = (m.y - r.top - ty) / s, on = m.x > -900;
       direct(t, dt);
@@ -203,7 +196,7 @@
       else st.gx = ease(st.gx, on ? Math.max(-1, Math.min(1, (mx - 705) / 260)) : Math.sin(t * 0.4) * 0.5, 0.08 * dt);
       if (!aim) st.gy = ease(st.gy, on ? Math.max(-1, Math.min(1, (my - 580) / 220)) : -0.1, 0.08 * dt);
       CLOUDS.forEach((c, n) => c[4] || cloud(t, i, c[0], c[1], c[2], c[3], n));
-      ctx.save(); ctx.translate(1220, 690); ctx.rotate(Math.sin(t * 0.5) * 0.0025 + st.shake * Math.sin(t * 34) * 0.004); art.tree.draw(ctx, -1220, -690, i >> 1); ctx.restore();
+      ctx.save(); ctx.translate(1220, 690); ctx.rotate(Math.sin(t * 0.5) * 0.0025); art.tree.draw(ctx, -1220, -690, i >> 1); ctx.restore();
       art.house.draw(ctx, 804, 342, i >> 1);
       smoke(t);
       CLOUDS.forEach((c, n) => c[4] && cloud(t, i, c[0], c[1], c[2], c[3], n));
@@ -219,11 +212,6 @@
       ctx.save(); ctx.translate(pup.x - 80 * 0.78, 756 - 148 * 0.78 - hop); ctx.scale(0.78, 0.78);
       art.dog(ctx, i + 1, { t, walk: pup.walk, dir: pup.dir, step: pup.step, gx: st.gx, happy: t < st.happy, blink: Math.sin(t * 1.1) > 0.985 }); ctx.restore();
       if (t < st.happy) for (let n = 0; n < 3; n++) { const u = ((st.happy - t) * 0.9 + n / 3) % 1; heart(ctx, pup.x - 20 + n * 24, 640 - (1 - u) * 60, 7, u); }
-      if (st.lit > 0.01) {
-        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.34 * st.lit; ctx.fillStyle = '#9a6a9c'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
-        ctx.save(); ctx.globalAlpha = st.lit; art.lit.draw(ctx, 804, 342); ctx.globalCompositeOperation = 'lighter';
-        const fl = 0.3 + Math.sin(t * 3) * 0.02; glow(ctx, 1069, 594, 150, fl); glow(ctx, 920, 514, 80, fl); glow(ctx, 972, 594, 70, fl); glow(ctx, 920, 700, 130, fl * 0.6); ctx.restore();
-      }
     }
     function shadow(x, y, r) { ctx.fillStyle = 'rgba(90,80,60,.2)'; ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.2, 0, 0, 7); ctx.fill(); }
     function smoke(t) {
@@ -248,8 +236,6 @@
     }, { passive: true });
     return {
       el: cv, layout, draw,
-      shake() { st.shake = 1; for (const [x, y] of [[960, 180], [1180, 200], [1340, 220], [740, 130]]) Petals.burst(x * s + tx, y * s + ty - scrollY, view.tall ? 9 : 22, 130 * s); },
-      light() { st.litTo = st.litTo ? 0 : 1; if (calm) st.lit = st.litTo; return !!st.litTo; },
       wave(t, hop) { if (calm) return; if (st.act !== 'wave' || hop) act(t, 'wave'); if (hop) st.hopTo = t + 1; }, pet(t) { st.happy = t + 2.2; },
       get state() { return { act: st.act, wave: st.wave, dog: pup.x, walking: pup.walk }; }
     };

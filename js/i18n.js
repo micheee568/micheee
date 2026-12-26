@@ -7,11 +7,6 @@
     'home': ['ホーム', '首页'], 'about': ['わたし', '关于'], 'experience': ['経験', '经历'], 'projects': ['作品', '作品'],
     "hi, i'm": ['はじめまして、', '你好，我是'],
     'a math and computer science student at cornell, interested in ai, algorithms, and computer graphics. i love building cool things, exploring advancements in ai & technology, and learning alongside passionate people! :-)': ['コーネル大学で数学とコンピュータサイエンスを学んでいます。AI、アルゴリズム、コンピュータグラフィックスに興味があります。わくわくするものを作ったり、AIやテクノロジーの進歩を追いかけたり、情熱のある仲間と学び合うのが大好きです！ :-)', '我在康奈尔大学学习数学和计算机科学，对人工智能、算法和计算机图形学很感兴趣。我喜欢做有意思的东西，探索人工智能与科技的新进展，也喜欢和充满热情的人一起学习！ :-)'],
-    'go on, shake the tree!': ['桜の木をゆらしてみて！', '来，摇一摇这棵树！'],
-    'petal shower! now try the house.': ['花ふぶき！次はおうちをどうぞ。', '花瓣雨！再点点小屋吧。'],
-    'someone put the kettle on.': ['だれかがお湯をわかしたみたい。', '有人烧上水啦。'],
-    'good morning again!': ['また、おはよう！', '又是早安！'],
-    'hello, hello!': ['こんにちは！', '你好呀！'], 'best friend made.': ['おともだちになりました。', '交到好朋友了。'],
     'welcome in!': ['いらっしゃい！', '欢迎进来！'], 'click an object to learn more!': ['気になるものをクリックしてみて！', '点一点物品，了解更多吧！'],
     'academics': ['学業', '学业'], 'tools': ['道具', '工具'], 'music': ['音楽', '音乐'], 'food': ['食べもの', '美食'], 'outdoors': ['自然', '户外'], 'color guard': ['カラーガード', '旗舞'], 'ballet': ['バレエ', '芭蕾'], 'climbing': ['クライミング', '攀岩'], 'snowboarding': ['スノーボード', '单板滑雪'],
     "where i've been": ['これまでの道', '我走过的路'],
@@ -26,8 +21,8 @@
     'Trained a Support Vector Classifier that detects hate speech with 91% accuracy, and built a Python pipeline scoring about 4,000,000 X (Twitter) posts against moral-foundation values to follow how moral framing shifted over time. Presented at SCCUR, the Southern California Conferences for Undergraduate Research.': ['ヘイトスピーチを91%の精度で検出するサポートベクター分類器を学習させました。また、約400万件のX（Twitter）投稿を道徳基盤の価値観で採点するPythonパイプラインを構築し、道徳的な語り方の変化を追いました。成果は南カリフォルニア学部生研究会議（SCCUR）で発表しました。', '训练了一个支持向量分类器，检测仇恨言论的准确率达91%；并用Python搭建流程，依据道德基础价值观为约400万条X（Twitter）帖子评分，追踪道德表述随时间的变化。研究成果在南加州本科生研究会议（SCCUR）上发表。'],
     "things i've made": ['つくったもの', '我做的东西'], 'open a page from my sketchbook': ['スケッチブックを開いてみて', '翻开我的速写本'],
     'a cozy place to read Japanese': ['日本語を読む、心地よい場所', '安心读日语的小天地'], 'a 3D boat ride on a stormy sea': ['嵐の海をゆく3Dの船旅', '暴风海上的3D航行'], 'a cat who bounces into space': ['宇宙まで跳ねていくネコ', '一路蹦到太空的猫'], 'a word game written in OCaml': ['OCamlで書いたことば遊び', '用OCaml写的文字游戏'],
-    'come say hi': ['またね、お話ししよう', '来打个招呼吧'],
-    "thanks for wandering by. the dog is asleep, but i'd love to hear from you.": ['立ち寄ってくれてありがとう。犬は寝ていますが、ご連絡お待ちしています。', '谢谢你来逛逛。小狗睡着了，不过我很期待收到你的消息。'],
+    "let's stay connected": ['つながろう！', '保持联系吧'],
+    'thanks for stopping by! feel free to reach out~': ['立ち寄ってくれてありがとう！お気軽にご連絡ください〜', '谢谢你来逛逛！欢迎随时联系我～'],
     'close': ['とじる', '关闭'],
     'Cornell University': ['コーネル大学', '康奈尔大学'], 'B.A. in Mathematics & Computer Science': ['数学・コンピュータサイエンス専攻（文学士）', '数学与计算机科学 文学士'], 'Ithaca, New York': ['ニューヨーク州イサカ', '纽约州伊萨卡'], 'GPA 3.7': ['GPA 3.7', 'GPA 3.7'], 'Graduating May 2029 (expected)': ['2029年5月 卒業予定', '预计2029年5月毕业'],
     'What I build with': ['使っている道具', '我用的工具'], 'Languages': ['プログラミング言語', '编程语言'], 'Frameworks and libraries': ['フレームワークとライブラリ', '框架和库'],
@@ -63,8 +58,24 @@
     'Michelle performing in a blue lace costume with a white sabre, a teammate behind': ['青いレースの衣装で白いセイバーを持って演技するミシェルと、後ろの仲間', '雅齐身穿蓝色蕾丝服装、手持白色军刀道具表演，身后是一位队友'],
     'Two friends on a stone wall taking a photo of the sunset over a city and bay': ['石垣に座り、街と湾に沈む夕日を撮る友だち二人', '两位朋友坐在石墙上，拍摄城市与海湾上的日落'],
     'photo by @stacylee.media': ['撮影：@stacylee.media', '摄影：@stacylee.media'],
+    'chiikawa, hachiware, and usagi in a ray-traced snowfall': ['レイトレーシングの雪の中の、ちいかわ、ハチワレ、うさぎ', '光线追踪的飘雪里，吉伊、小八和乌萨奇'],
+    'Algorithm Visualizer': ['アルゴリズム図解', '算法可视化'],
+    'in progress: visualizing algorithm execution': ['制作中：アルゴリズムの動きを可視化', '制作中：可视化算法的执行过程'],
+    'work in progress': ['制作中', '制作中'],
+    'The finished render: Chiikawa, Hachiware and Usagi in a glass snow globe with a gold rim, snow floating around them': ['完成したレンダリング：金色の縁のガラスのスノードームの中に、ちいかわ、ハチワレ、うさぎがいて、まわりに雪が舞っている', '最终渲染图：吉伊、小八和乌萨奇在镶金边的玻璃雪花球里，四周飘着雪'],
+    'A ray-traced snow globe with Chiikawa, Hachiware, and Usagi inside and 100 snowflakes floating around them, rendered with a ray tracer written in Python and NumPy.': ['ちいかわ、ハチワレ、うさぎと、舞い散る100粒の雪が入ったスノードーム。PythonとNumPyで書いたレイトレーサーで描画しました。', '一个光线追踪的雪花球，里面有吉伊、小八和乌萨奇，还有100片飘舞的雪花，用Python和NumPy编写的光线追踪器渲染而成。'],
+    "Real-looking glass: light bends with Snell's law, and reflections get stronger at grazing angles with Schlick Fresnel": ['本物らしいガラス：スネルの法則で光が曲がり、Schlickのフレネル近似で浅い角度ほど反射が強くなる', '逼真的玻璃：光线按斯涅尔定律折射，并用Schlick菲涅耳近似让掠射角处反射更强'],
+    "Shapes carved with constructive solid geometry, from the hollow globe to Usagi's ears": ['中が空洞のドームからうさぎの耳まで、CSG（立体の集合演算）で形を作成', '从空心球罩到乌萨奇的耳朵，都用构造实体几何（CSG）雕出形状'],
+    'Three lights, soft edges from supersampling, and shadows that let light through the glass': ['3つの光源、スーパーサンプリングによるなめらかな輪郭、ガラスを通して光が届く影', '三个光源，超采样带来的柔和边缘，以及能让光穿过玻璃的阴影'],
+    'Splits rendering across multiple processes to finish faster': ['複数のプロセスに分けて描画し、時間を短縮', '将渲染分配到多个进程，更快完成'],
+    "An interactive website for watching how different algorithms work, one step at a time. I'm just getting started on this one!": ['いろいろなアルゴリズムの動きを、一歩ずつ目で見られるインタラクティブなサイト。まだ作り始めたばかりです！', '一个互动网站，可以一步一步观看不同算法的运行过程。我才刚刚开始做！'],
+    "What I'm planning to include": ['入れる予定のもの', '计划包含的内容'],
+    'Shortest paths with Dijkstra & Bellman-Ford': ['ダイクストラ法とベルマン・フォード法による最短経路', '用Dijkstra和Bellman-Ford算法求最短路径'],
+    'Minimum spanning trees with Kruskal and Prim': ['クラスカル法とプリム法による最小全域木', '用Kruskal和Prim算法求最小生成树'],
+    'Maximum flow with Ford-Fulkerson': ['フォード・ファルカーソン法による最大流', '用Ford-Fulkerson算法求最大流'],
+    'And more to come!': ['ほかにもいろいろ！', '还有更多，敬请期待！'],
     'Main': ['メイン', '主导航'], 'Close': ['とじる', '关闭'], 'Language': ['言語', '语言'],
-    'Shake the cherry blossom tree': ['桜の木をゆらす', '摇一摇樱花树'], 'Turn the cottage lights on': ['おうちの明かりをつける', '打开小屋的灯'], 'Wave to Michelle': ['ミシェルに手をふる', '向雅齐挥手'], 'Pet the little white dog': ['小さな白い犬をなでる', '摸摸小白狗']
+    'Wave to Michelle': ['ミシェルに手をふる', '向雅齐挥手'], 'Pet the little white dog': ['小さな白い犬をなでる', '摸摸小白狗']
   };
   const FONTS = {
     ja: ['Mochiy+Pop+One&family=Yomogi', ['400 40px "Mochiy Pop One"', '400 20px Yomogi', '400 20px "Klee One"', '600 20px "Klee One"']],
@@ -75,7 +86,7 @@
   const t = en => (lang === 'en' ? en : (T[en] || [])[LANGS.indexOf(lang)] || en);
   function collect() {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (w.nextNode()) { const n = w.currentNode, en = tidy(n.data); if (en && !n.parentElement.closest('script,style,noscript,.lanterns,#hint,body [lang]')) nodes.push([n, en, n.data]); }
+    while (w.nextNode()) { const n = w.currentNode, en = tidy(n.data); if (en && !n.parentElement.closest('script,style,noscript,.lanterns,body [lang]')) nodes.push([n, en, n.data]); }
     document.querySelectorAll('[aria-label]').forEach(e => { if (!e.closest('body [lang]')) attrs.push([e, e.getAttribute('aria-label'), 'aria-label']); });
     document.querySelectorAll('img[alt]').forEach(e => attrs.push([e, e.alt, 'alt']));
   }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michelle Yang</title>
-<meta name="description" content="Michelle Yang, math and computer science student at Cornell. Projects, experience, and a cherry blossom tree you can shake.">
+<meta name="description" content="Michelle Yang, math and computer science student at Cornell. Hobbies, projects, and a little house under a cherry blossom tree.">
 <meta name="theme-color" content="#fdeceb">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23f6b3c2' stroke='%23d4577a' stroke-width='.8'%3E%3Cellipse cy='-6' rx='4' ry='5.4'/%3E%3Cellipse cy='-6' rx='4' ry='5.4' transform='rotate(72)'/%3E%3Cellipse cy='-6' rx='4' ry='5.4' transform='rotate(144)'/%3E%3Cellipse cy='-6' rx='4' ry='5.4' transform='rotate(216)'/%3E%3Cellipse cy='-6' rx='4' ry='5.4' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2' fill='%23ffd98a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,6 @@
 <nav data-box="nav" aria-label="Main">
   <a href="#home"><i data-draw="petal"></i>home</a>
   <a href="#about"><i data-draw="petal"></i>about</a>
-  <a href="#experience"><i data-draw="petal"></i>experience</a>
   <a href="#projects"><i data-draw="petal"></i>projects</a>
 </nav>
 
@@ -37,10 +36,7 @@
     <h1><span class="hi">hi, i'm</span> <span class="script" id="script"><span class="sr">michelle</span></span></h1>
     <p class="title kana" id="name" lang="ja" data-title hidden>ミシェル・ヤン</p>
     <p class="lead">a math and computer science student at cornell, interested in ai, algorithms, and computer graphics. i love building cool things, exploring advancements in ai & technology, and learning alongside passionate people! :-) </p>
-    <p class="hand" id="hint" aria-live="polite">go on, shake the tree!</p>
   </div>
-  <button class="poke" id="poke-tree" aria-label="Shake the cherry blossom tree"></button>
-  <button class="poke" id="poke-house" aria-label="Turn the cottage lights on" aria-pressed="false"></button>
   <button class="poke" id="poke-michelle" aria-label="Wave to Michelle"></button>
   <button class="poke" id="poke-dog" aria-label="Pet the little white dog"></button>
 </section>
@@ -63,44 +59,17 @@
   </div>
 </section>
 
-<section id="experience">
-  <h2 class="title" data-title>where i've been</h2>
-  <div class="branch">
-    <canvas id="branch" aria-hidden="true"></canvas>
-    <ol>
-      <li><article>
-        <p class="when">july to august 2026</p>
-        <h3>Come On Out Japan</h3><p class="role">English Teaching Intern</p>
-        <p>Taught English to 40+ students in Tokyo and Saga, reshaping lessons for very different proficiency levels.</p>
-      </article></li>
-      <li><article>
-        <p class="when">january 2026 to now</p>
-        <h3>Women in Computing at Cornell</h3><p class="role">Girls Who Code Teacher</p>
-        <p>Teaching Python and web development basics to 10+ elementary students through hands-on coding exercises.</p>
-      </article></li>
-      <li><article>
-        <p class="when">january 2026 to now</p>
-        <h3>Association of Computer Science Undergraduates</h3><p class="role">Web Development</p>
-        <p>Led a redesign of the ACSU Link Tree, using user interviews and competitive analysis to find and fix usability issues.</p>
-      </article></li>
-      <li><article>
-        <p class="when">june to november 2024</p>
-        <h3>UCSB Summer Research Academics</h3><p class="role">Research Intern</p>
-        <p>Trained a Support Vector Classifier that detects hate speech with 91% accuracy, and built a Python pipeline scoring about 4,000,000 X (Twitter) posts against moral-foundation values to follow how moral framing shifted over time. Presented at SCCUR, the Southern California Conferences for Undergraduate Research.</p>
-      </article></li>
-    </ol>
-  </div>
-</section>
-
 <section id="projects">
   <h2 class="title" data-title>things i've made</h2>
   <p class="hand">open a page from my sketchbook</p>
   <div class="line">
     <canvas id="string" aria-hidden="true"></canvas>
-    <button class="page" data-open="p-yomikaki" data-box="page"><i data-draw="yomikaki"></i><b>Yomikaki</b><span>a cozy place to read Japanese</span></button>
+    <button class="page" data-open="p-yomikaki" data-box="page"><i data-draw="yomikaki"></i><b>Yomikaki</b><span>an efficient Japanese reading platform/span></button>
     <button class="page" data-open="p-harbor" data-box="page"><i data-draw="harbor"></i><b>Chiikawa Harbor</b><span>a 3D boat ride on a stormy sea</span></button>
+    <button class="page" data-open="p-globe" data-box="page"><i data-draw="globe"></i><b>Chiikawa Snow Globe</b><span>chiikawa, hachiware, and usagi in a ray-traced snowfall</span></button>
     <button class="page" data-open="p-cat" data-box="page"><i data-draw="catstronaut"></i><b>Catstronaut</b><span>a cat who bounces into space</span></button>
     <button class="page" data-open="p-anagrams" data-box="page"><i data-draw="anagrams"></i><b>Anagrams</b><span>a word game written in OCaml</span></button>
+    <button class="page" data-open="p-algos" data-box="page"><i data-draw="algos"></i><b>Algorithm Visualizer</b><span>in progress: visualizing algorithm execution</span></button>
   </div>
 </section>
 </main>
@@ -108,8 +77,8 @@
 <footer id="contact">
   <canvas id="dusk" aria-hidden="true"></canvas>
   <div class="bye">
-    <h2 class="title light" data-title>come say hi</h2>
-    <p>thanks for wandering by. the dog is asleep, but i'd love to hear from you.</p>
+    <h2 class="title light" data-title>let's stay connected</h2>
+    <p>thanks for stopping by! feel free to reach out~</p>
     <p class="links"><a href="mailto:my568@cornell.edu">my568@cornell.edu</a><a href="https://github.com/micheee568">github.com/micheee568</a></p>
   </div>
 </footer>
@@ -188,6 +157,13 @@
   <ul><li>Animates a 40,000-vertex ocean on the GPU with a 4-wave model, mirrored on the CPU for wave-height lookups</li><li>GLSL water with half-resolution planar reflections, Fresnel blending, ripple distortion, and procedural foam</li><li>Toon shading with anti-aliased light bands and rim lighting, plus a procedurally modeled 3D character</li></ul>
   <p class="links"><a href="https://youtu.be/dJC21aXcQkc">watch the demo</a><a href="https://github.com/micheee568/chiikawaharbor">code on GitHub</a></p></div>
 </div></dialog>
+<dialog id="p-globe" class="wide" aria-labelledby="t14"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><figure class="photo" data-box="photo"><img src="images/snow-globe.jpg" width="800" height="450" loading="lazy" alt="The finished render: Chiikawa, Hachiware and Usagi in a glass snow globe with a gold rim, snow floating around them"></figure>
+  <div><h3 id="t14">Chiikawa Snow Globe</h3><p class="stack">Python, NumPy</p>
+  <p>A ray-traced snow globe with Chiikawa, Hachiware, and Usagi inside and 100 snowflakes floating around them, rendered with a ray tracer written in Python and NumPy.</p>
+  <ul><li>Real-looking glass: light bends with Snell's law, and reflections get stronger at grazing angles with Schlick Fresnel</li><li>Shapes carved with constructive solid geometry, from the hollow globe to Usagi's ears</li><li>Three lights, soft edges from supersampling, and shadows that let light through the glass</li><li>Splits rendering across multiple processes to finish faster</li></ul>
+  <p class="links"><a href="https://github.com/micheee568/chiikawasnowglobe">code on GitHub</a></p></div>
+</div></dialog>
 <dialog id="p-cat" class="wide" aria-labelledby="t7"><div class="sheet" data-box="note">
   <button class="close" aria-label="Close">close</button><i data-draw="catstronaut"></i>
   <div><h3 id="t7">Catstronaut</h3><p class="stack">TypeScript, React, AniGraph, SVG</p>
@@ -201,7 +177,15 @@
   <!-- CHECK: the resume mentions tile dragging and a global cross-device leaderboard; the repo README describes neither. -->
   <p>An adaptation of the GamePigeon word game: a handful of scrambled letters, 60 seconds, and as many words as you can find.</p>
   <ul><li>An interactive graphical interface with a live timer and score</li><li>Two modes, with 6 or 7 letters</li><li>Leaderboards that save your best rounds</li></ul>
-  <p class="links"><a href="https://github.com/micheee568/ocamlgrams">code on GitHub</a></p></div>
+  <p class="links"><a href="https://youtu.be/TN6t086G5fw">watch the demo</a><a href="https://github.com/micheee568/ocamlgrams">code on GitHub</a></p></div>
+</div></dialog>
+<dialog id="p-algos" class="wide" aria-labelledby="t15"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><i data-draw="algos"></i>
+  <div><h3 id="t15">Algorithm Visualizer</h3><p class="stack">work in progress</p>
+  <p>An interactive website for watching how different algorithms work, one step at a time. I'm just getting started on this one!</p>
+  <h4>What I'm planning to include</h4>
+  <ul><li>Shortest paths with Dijkstra & Bellman-Ford</li><li>Minimum spanning trees with Kruskal and Prim</li><li>Maximum flow with Ford-Fulkerson</li><li>And more to come!</li></ul>
+  <p class="links"><a href="https://github.com/micheee568/algosvisualization">code on GitHub</a></p></div>
 </div></dialog>
 
 <script src="js/sketch.js"></script>

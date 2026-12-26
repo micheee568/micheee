@@ -138,7 +138,7 @@
     }
     
     wash(d, color, o = {}) {
-      const { a = 1, off = [2, -1.5], base = C.paper, edge = 0.2, pool = C.rose, bloom = 0.35 } = o, g = this.c;
+      const { a = 1, off = [2, -1.5], base = C.paper, edge = 0.2, pool = C.rose, bloom = 0.35, flat = false } = o, g = this.c;
       for (const s of sample(d)) {
         this.n++;
         const pts = this.wob(s.pts, 1);
@@ -151,7 +151,7 @@
         let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
         for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
         const size = Math.max(x1 - x0, y1 - y0), r = rng(this.seed + this.n);
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < (flat ? 0 : 4); i++) {
           const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), q = size * (0.2 + r() * 0.3);
           const gr = g.createRadialGradient(x, y, 0, x, y, q), light = i % 2;
           gr.addColorStop(0, light ? `rgba(255,255,255,${bloom})` : 'rgba(170,80,110,.13)');
@@ -189,19 +189,13 @@
       return this;
     }
     blossom(x, y, r, rot = 0, o = {}) {
-      const P = 'M0 0 C-.62 -.3 -.56 -.98 -.16 -1 L0 -.82 L.16 -1 C.56 -.98 .62 -.3 0 0Z';
-      const col = o.fill || C.petal, lw = o.w || Math.max(0.9, r * 0.075);
+      const P = 'M0 -.1 C-.42 -.3 -.62 -.85 -.2 -1 L0 -.84 L.2 -1 C.62 -.85 .42 -.3 0 -.1Z', lw = o.w || Math.max(1, r * 0.085);
       for (let i = 0; i < 5; i++) {
         const d = petalPath(P, x, y, r, rot + (i * Math.PI * 2) / 5);
-        this.wash(d, col, { off: [r * 0.04, -r * 0.03], edge: 0.28 });
-        this.line(d, { w: lw, c: o.c || C.rose, a: 0.75, wob: r * 0.035 });
+        this.wash(d, o.fill || C.petal, { off: [0, 0], edge: 0, flat: true });
+        this.line(d, { w: lw, c: o.c || C.rose, a: 0.8, wob: r * 0.05, passes: 1 });
       }
-      for (let i = 0; i < 7; i++) {
-        const a = rot + i * 0.9, q = r * (0.3 + (i % 3) * 0.06), ex = x + Math.cos(a) * q, ey = y + Math.sin(a) * q;
-        this.line(`M${f(x)} ${f(y)} L${f(ex)} ${f(ey)}`, { w: lw * 0.8, c: C.rose, passes: 1, wob: 0.2, a: 0.7 });
-        this.dot(ex, ey, Math.max(0.8, r * 0.055), '#e2a13f');
-      }
-      return this;
+      return this.dot(x, y, Math.max(1.2, r * 0.17), '#f0b352');
     }
     dot(x, y, r, c = C.ink, a = 1) {
       const g = this.c; g.globalAlpha = a; g.fillStyle = c;

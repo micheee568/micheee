@@ -2,12 +2,11 @@
 (function () {
   const { C, cel, petalPath, calm, dpr } = Sketch;
   const cv = document.getElementById('petals'), g = cv.getContext('2d');
-  const SHAPES = ['M0 .9 C-.7 .5 -.75 -.55 -.2 -.95 L0 -.72 L.2 -.95 C.75 -.55 .7 .5 0 .9Z', 'M0 .9 C-.5 .6 -.95 -.3 -.35 -.9 C0 -.75 .5 -.9 .6 -.4 C.7 .1 .4 .6 0 .9Z'];
+  const SHAPE = 'M0 .9 C-.8 .4 -.7 -.75 0 -.62 C.7 -.75 .8 .4 0 .9Z';
   const sprites = [C.petal, C.petalLight, C.petalDeep, '#fbd3dc'].map((c, i) =>
     cel(28, 28, 2, p => {
-      const d = petalPath(SHAPES[i % 2], 14, 14, 12, 0);
-      p.wash(d, c, { off: [0.6, -0.5], edge: 0.35 }); p.line(d, { w: 1.1, c: C.rose, a: 0.7, wob: 0.6 });
-      p.line('M14 23 Q15 16 14 9', { w: 0.8, c: C.rose, a: 0.45, passes: 1, wob: 0.4 });
+      const d = petalPath(SHAPE, 14, 14, 12, 0);
+      p.wash(d, c, { off: [0, 0], edge: 0, flat: true }); p.line(d, { w: 1.4, c: C.rose, a: 0.75, wob: 0.6, passes: 1 });
     }, { variants: 1, seed: 60 + i, pad: 2 }));
   let W, H, list = [], onLand = null, scroll = scrollY;
   const m = { x: -999, y: -999, vx: 0, vy: 0 };
@@ -15,7 +14,7 @@
     W = innerWidth; H = innerHeight; const k = dpr();
     cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
   }
-  const ambient = () => (W < 700 ? 16 : 38);
+  const ambient = () => (W < 700 ? 6 : 13);
   function make(x, y, o = {}) {
     return { x, y, vx: o.vx || 0, vy: o.vy || 0.6, s: 0.45 + Math.random() * 0.5, r: Math.random() * 7, vr: (Math.random() - 0.5) * 0.05,
       f: Math.random() * 7, k: Math.floor(Math.random() * 4), ph: Math.random() * 7, extra: !!o.extra, rest: Math.random() };
