@@ -36,7 +36,7 @@
   <div class="hello">
     <h1><span class="hi">hi, i'm</span> <span class="script" id="script"><span class="sr">michelle</span></span></h1>
     <p class="title kana" id="name" lang="ja" data-title hidden>ミシェル・ヤン</p>
-    <p class="lead">i study math and computer science at cornell, and i like building little worlds: games, oceans, and places to learn.</p>
+    <p class="lead">a math and computer science student at cornell, interested in ai, algorithms, and computer graphics. i love building cool things, exploring advancements in ai & technology, and learning alongside passionate people! :-) </p>
     <p class="hand" id="hint" aria-live="polite">go on, shake the tree!</p>
   </div>
   <button class="poke" id="poke-tree" aria-label="Shake the cherry blossom tree"></button>
@@ -46,14 +46,19 @@
 </section>
 
 <section id="about">
-  <h2 class="title" data-title>come inside</h2>
-  <p class="hand">pick something up off the desk</p>
+  <h2 class="title" data-title>welcome in!</h2>
+  <p class="hand">click an object to learn more!</p>
   <div class="room"><i class="wall" data-draw="room"></i>
     <div class="desk">
-      <button data-open="note-books"><i data-draw="books"></i><span>school</span></button>
+      <button class="hung view" data-open="note-window"><i data-draw="window"></i><span>outdoors</span></button>
+      <button data-open="note-books"><i data-draw="books"></i><span>academics</span></button>
       <button data-open="note-laptop"><i data-draw="laptop"></i><span>tools</span></button>
-      <button data-open="note-notebook"><i data-draw="notebook"></i><span>classes</span></button>
-      <button data-open="note-teacup"><i data-draw="teacup"></i><span>me</span></button>
+      <button data-open="note-music"><i data-draw="music"></i><span>music</span></button>
+      <button data-open="note-matcha"><i data-draw="matcha"></i><span>food</span></button>
+      <button class="hung flag" data-open="note-flag"><i data-draw="flag"></i><span>color guard</span></button>
+      <button class="hung shoes" data-open="note-shoes"><i data-draw="shoes"></i><span>ballet</span></button>
+      <button class="hung climb" data-open="note-climb"><i data-draw="climb"></i><span>climbing</span></button>
+      <button class="hung snow" data-open="note-snow"><i data-draw="snow"></i><span>snowboarding</span></button>
     </div>
   </div>
 </section>
@@ -113,22 +118,59 @@
 <dialog id="note-books" aria-labelledby="t1"><div class="sheet" data-box="note">
   <button class="close" aria-label="Close">close</button><h3 id="t1">Cornell University</h3>
   <p>B.A. in Mathematics &amp; Computer Science<br>Ithaca, New York</p><p>GPA 3.7<br>Graduating May 2029 (expected)</p>
+  <h4>Classes I've taken</h4>
+  <ul class="two"><li>Data Structures and Functional Programming</li><li>Algorithms</li><li>Object-Oriented Programming</li><li>Computer Graphics</li><li>Databases</li><li>Discrete Mathematics</li><li>Multivariable Calculus</li><li>Linear Algebra</li><li>Mathematical Analysis</li></ul>
 </div></dialog>
 <dialog id="note-laptop" aria-labelledby="t2"><div class="sheet" data-box="note">
   <button class="close" aria-label="Close">close</button><h3 id="t2">What I build with</h3>
   <h4>Languages</h4><p>Java, Python, JavaScript, TypeScript, OCaml, SQL, PHP, HTML, CSS, GLSL</p>
   <h4>Frameworks and libraries</h4><p>React, Node.js, Next.js, Discord.js, AniGraph, Pandas, NumPy, scikit-learn, Matplotlib, Prisma, three.js</p>
 </div></dialog>
-<dialog id="note-notebook" aria-labelledby="t3"><div class="sheet" data-box="note">
-  <button class="close" aria-label="Close">close</button><h3 id="t3">Classes I've taken</h3>
-  <ul><li>Data Structures and Functional Programming</li><li>Algorithms</li><li>Object-Oriented Programming</li><li>Computer Graphics</li><li>Databases</li><li>Discrete Mathematics</li><li>Multivariable Calculus</li><li>Linear Algebra</li><li>Mathematical Analysis</li></ul>
+<dialog id="note-music" aria-labelledby="t3"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t3">Headphones always in...</h3>
+  <p>Whether that's listening to my favorite artists (shoutout BTS, Taylor Swift, Olivia Rodrigo) or discovering new ones, I'm almost always listening to something.</p>
+  <h4>Fun fact</h4>
+  <p>My 2026 Spotify Wrapped came to 180,000 minutes...you could say I love music...!</p>
 </div></dialog>
-<dialog id="note-teacup" aria-labelledby="t4"><div class="sheet" data-box="note">
-  <button class="close" aria-label="Close">close</button><h3 id="t4">Hello!</h3>
-  <!-- PLACEHOLDER BIO: Michelle, rewrite this in your own words. -->
-  <p>I'm Michelle, a math and CS student at Cornell. I've animated an ocean, sent a cat to space, and built an app for reading Japanese.</p>
-  <p>I also teach: Python to elementary schoolers, and English in Tokyo and Saga in the summer of 2026.</p>
-  <p class="todo">(placeholder bio, to be rewritten by Michelle)</p>
+<dialog id="note-matcha" aria-labelledby="t4"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t4">Always Down for a New Bite</h3>
+  <p>I love finding new snacks and new foods, and I'm always down to explore a cuisine I haven't tried yet.</p>
+  <p>It's one of my favorite ways to immerse myself in new cultures and broaden my perspective.</p>
+</div></dialog>
+<dialog id="note-flag" class="album" aria-labelledby="t9"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t9">Go With the Flow</h3>
+  <p>I did color guard for four years in high school.</p>
+  <p>At Cornell, I joined the Big Red Marching Band so I could keep spinning!</p>
+  <div class="photos">
+    <figure class="photo" data-box="photo"><img src="images/guard-sabre.jpg" width="1000" height="1154" loading="lazy" alt="Michelle in black, leaning back with a red sabre as red petals fly past"><figcaption>photo by @stacylee.media</figcaption></figure>
+    <figure class="photo" data-box="photo"><img src="images/guard-gym.jpg" width="1000" height="1154" loading="lazy" alt="Michelle performing in a blue lace costume with a white sabre, a teammate behind"></figure>
+  </div>
+</div></dialog>
+<dialog id="note-shoes" aria-labelledby="t10"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t10">Twirling Ballerinas</h3>
+  <p>I've been dancing ballet since fourth grade.</p>
+  <p>My favorite performance was a quartet of Precious Stones, and my muscle memory always kicks in when I hear Dance of the Sugar Plum Fairy by Pyotr Ilyich Tchaikovsky.</p>
+</div></dialog>
+<dialog id="note-window" class="album" aria-labelledby="t11"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t11">The Great Outdoors</h3>
+  <p>I love the outdoors, especially watching sunsets at my local salt flat or off the coast at Half Moon Bay. </p>
+  <div class="photos one">
+    <figure class="photo" data-box="photo"><img src="images/sunset.jpg" width="1400" height="1050" loading="lazy" alt="Two friends on a stone wall taking a photo of the sunset over a city and bay"></figure>
+  </div>
+</div></dialog>
+<dialog id="note-climb" class="album" aria-labelledby="t12"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t12">Reaching New Heights</h3>
+  <p>I started rock climbing when I got to college, and I'm currently working towards getting belay certified!</p>
+  <div class="photos tall">
+    <figure class="photo" data-box="photo"><img src="images/climbing.jpg" width="1005" height="1300" loading="lazy" alt="Michelle climbing an indoor wall with green, purple and pink holds, roped in with a harness"></figure>
+  </div>
+</div></dialog>
+<dialog id="note-snow" class="album" aria-labelledby="t13"><div class="sheet" data-box="note">
+  <button class="close" aria-label="Close">close</button><h3 id="t13">Carving Through the Snow</h3>
+  <p>Sometimes I travel to Lake Tahoe, and other times I stay local and ride at Greek Peak, near Ithaca.</p>
+  <div class="photos tall">
+    <figure class="photo" data-box="photo"><img src="images/snowboard.jpg" width="1300" height="1733" loading="lazy" alt="Looking down at a blue snowboard strapped on in fresh snow"></figure>
+  </div>
 </div></dialog>
 
 <!-- sketchbook pages -->

@@ -6,14 +6,14 @@
     'Skip to about': ['自己紹介へ', '跳到关于我'],
     'home': ['ホーム', '首页'], 'about': ['わたし', '关于'], 'experience': ['経験', '经历'], 'projects': ['作品', '作品'],
     "hi, i'm": ['はじめまして、', '你好，我是'],
-    'i study math and computer science at cornell, and i like building little worlds: games, oceans, and places to learn.': ['コーネル大学で数学とコンピュータサイエンスを学んでいます。ゲームや海、学びの場など、小さな世界を作るのが好きです。', '我在康奈尔大学学习数学和计算机科学，喜欢创造小小的世界：游戏、海洋，还有可以学习的地方。'],
+    'a math and computer science student at cornell, interested in ai, algorithms, and computer graphics. i love building cool things, exploring advancements in ai & technology, and learning alongside passionate people! :-)': ['コーネル大学で数学とコンピュータサイエンスを学んでいます。AI、アルゴリズム、コンピュータグラフィックスに興味があります。わくわくするものを作ったり、AIやテクノロジーの進歩を追いかけたり、情熱のある仲間と学び合うのが大好きです！ :-)', '我在康奈尔大学学习数学和计算机科学，对人工智能、算法和计算机图形学很感兴趣。我喜欢做有意思的东西，探索人工智能与科技的新进展，也喜欢和充满热情的人一起学习！ :-)'],
     'go on, shake the tree!': ['桜の木をゆらしてみて！', '来，摇一摇这棵树！'],
     'petal shower! now try the house.': ['花ふぶき！次はおうちをどうぞ。', '花瓣雨！再点点小屋吧。'],
     'someone put the kettle on.': ['だれかがお湯をわかしたみたい。', '有人烧上水啦。'],
     'good morning again!': ['また、おはよう！', '又是早安！'],
     'hello, hello!': ['こんにちは！', '你好呀！'], 'best friend made.': ['おともだちになりました。', '交到好朋友了。'],
-    'come inside': ['おじゃまします', '进来坐坐'], 'pick something up off the desk': ['机の上のものを手に取ってみて', '拿起桌上的东西看看'],
-    'school': ['学校', '学校'], 'tools': ['道具', '工具'], 'classes': ['授業', '课程'], 'me': ['わたし', '我'],
+    'welcome in!': ['いらっしゃい！', '欢迎进来！'], 'click an object to learn more!': ['気になるものをクリックしてみて！', '点一点物品，了解更多吧！'],
+    'academics': ['学業', '学业'], 'tools': ['道具', '工具'], 'music': ['音楽', '音乐'], 'food': ['食べもの', '美食'], 'outdoors': ['自然', '户外'], 'color guard': ['カラーガード', '旗舞'], 'ballet': ['バレエ', '芭蕾'], 'climbing': ['クライミング', '攀岩'], 'snowboarding': ['スノーボード', '单板滑雪'],
     "where i've been": ['これまでの道', '我走过的路'],
     'july to august 2026': ['2026年7月〜8月', '2026年7月至8月'], 'january 2026 to now': ['2026年1月〜現在', '2026年1月至今'], 'june to november 2024': ['2024年6月〜11月', '2024年6月至11月'],
     'English Teaching Intern': ['英語指導インターン', '英语教学实习生'],
@@ -32,16 +32,37 @@
     'Cornell University': ['コーネル大学', '康奈尔大学'], 'B.A. in Mathematics & Computer Science': ['数学・コンピュータサイエンス専攻（文学士）', '数学与计算机科学 文学士'], 'Ithaca, New York': ['ニューヨーク州イサカ', '纽约州伊萨卡'], 'GPA 3.7': ['GPA 3.7', 'GPA 3.7'], 'Graduating May 2029 (expected)': ['2029年5月 卒業予定', '预计2029年5月毕业'],
     'What I build with': ['使っている道具', '我用的工具'], 'Languages': ['プログラミング言語', '编程语言'], 'Frameworks and libraries': ['フレームワークとライブラリ', '框架和库'],
     "Classes I've taken": ['受けた授業', '我上过的课'], 'Data Structures and Functional Programming': ['データ構造と関数型プログラミング', '数据结构与函数式编程'], 'Algorithms': ['アルゴリズム', '算法'], 'Object-Oriented Programming': ['オブジェクト指向プログラミング', '面向对象编程'], 'Computer Graphics': ['コンピュータグラフィックス', '计算机图形学'], 'Databases': ['データベース', '数据库'], 'Discrete Mathematics': ['離散数学', '离散数学'], 'Multivariable Calculus': ['多変数微積分', '多元微积分'], 'Linear Algebra': ['線形代数', '线性代数'], 'Mathematical Analysis': ['解析学', '数学分析'],
-    'Hello!': ['こんにちは！', '你好！'],
-    "I'm Michelle, a math and CS student at Cornell. I've animated an ocean, sent a cat to space, and built an app for reading Japanese.": ['ミシェルです。コーネル大学で数学とCSを学んでいます。海を動かし、ネコを宇宙へ送り、日本語を読むためのアプリを作りました。', '我是杨雅齐，在康奈尔学习数学和计算机。我让一片海洋动了起来，把一只猫送上太空，还做了一个读日语的应用。'],
-    'I also teach: Python to elementary schoolers, and English in Tokyo and Saga in the summer of 2026.': ['教えることもしています。小学生にはPythonを、2026年の夏には東京と佐賀で英語を教えました。', '我也教课：教小学生Python，2026年夏天在东京和佐贺教英语。'],
-    '(placeholder bio, to be rewritten by Michelle)': ['（仮の自己紹介です。ミシェルが書き直します）', '（临时简介，待雅齐改写）'],
+    'Headphones always in...': ['イヤホンはいつも耳に…', '耳机从不离耳……'],
+    "Whether that's listening to my favorite artists (shoutout BTS, Taylor Swift, Olivia Rodrigo) or discovering new ones, I'm almost always listening to something.": ['大好きなアーティスト（BTS、テイラー・スウィフト、オリヴィア・ロドリゴ、最高！）を聴いたり、新しいアーティストを見つけたり、いつも何か聴いています。', '不管是听最爱的歌手（BTS、泰勒·斯威夫特、奥利维亚·罗德里戈，爱你们！），还是发现新的歌手，我几乎总在听歌。'],
+    'Fun fact': ['ちょっとした豆知識', '小趣事'],
+    'My 2026 Spotify Wrapped came to 180,000 minutes...you could say I love music...!': ['2026年のSpotifyまとめは、なんと18万分…音楽が大好きって言ってもいいですよね…！', '我2026年的Spotify年度总结是18万分钟……可以说我真的很爱音乐……！'],
+    'Always Down for a New Bite': ['新しい味にいつでも興味津々', '随时准备尝鲜'],
+    "I love finding new snacks and new foods, and I'm always down to explore a cuisine I haven't tried yet.": ['新しいお菓子や食べものを見つけるのが大好きです。まだ食べたことのない料理なら、いつでも試してみたいです。', '我喜欢发现新的零食和美食，没尝过的菜系，我随时都想去试试。'],
+    "It's one of my favorite ways to immerse myself in new cultures and broaden my perspective.": ['新しい文化にひたり、視野を広げる、お気に入りの方法のひとつです。', '这是我沉浸于新文化、开阔视野最喜欢的方式之一。'],
+    'Go With the Flow': ['流れに身をまかせて', '随风而舞'],
+    'I did color guard for four years in high school.': ['高校で4年間、カラーガードをしていました。', '高中时，我练了四年旗舞（color guard）。'],
+    'At Cornell, I joined the Big Red Marching Band so I could keep spinning!': ['コーネルでも続けたくて、Big Red Marching Bandに入りました！', '到了康奈尔，我加入了Big Red Marching Band，继续挥舞旗帜！'],
+    'Twirling Ballerinas': ['くるくる回るバレリーナ', '旋转的芭蕾女孩'],
+    "I've been dancing ballet since fourth grade.": ['小学4年生からバレエを続けています。', '我从四年级开始跳芭蕾。'],
+    'My favorite performance was a quartet of Precious Stones, and my muscle memory always kicks in when I hear Dance of the Sugar Plum Fairy by Pyotr Ilyich Tchaikovsky.': ['いちばん好きな舞台は、4人で踊った「宝石」です。チャイコフスキーの「金平糖の精の踊り」を聴くと、今でも体が勝手に動きだします。', '我最喜欢的一次演出是四人舞《宝石》。每当听到柴可夫斯基的《糖梅仙子之舞》，身体就会自动跳起来。'],
+    'The Great Outdoors': ['大自然の中へ', '走进大自然'],
+    'I love the outdoors, especially watching sunsets at my local salt flat or off the coast at Half Moon Bay.': ['自然の中で過ごすのが大好きです。特に、地元の塩性湿地やハーフムーンベイの海岸で夕日を眺めるのがお気に入りです。', '我喜欢户外，尤其喜欢在家乡的盐滩或半月湾的海边看日落。'],
+    'Reaching New Heights': ['もっと高いところへ', '向更高处攀登'],
+    "I started rock climbing when I got to college, and I'm currently working towards getting belay certified!": ['大学に入ってからロッククライミングを始めました。今はビレイの認定を取るためにがんばっています！', '我上大学后开始攀岩，现在正在努力考取保护员（belay）认证！'],
+    'Carving Through the Snow': ['雪の上をすべって', '在雪地上驰骋'],
+    'Sometimes I travel to Lake Tahoe, and other times I stay local and ride at Greek Peak, near Ithaca.': ['タホ湖まで足をのばすこともあれば、イサカ近くの地元のスキー場、グリークピークで滑ることもあります。', '有时我会去太浩湖滑雪，有时就在伊萨卡附近的Greek Peak滑。'],
+    'Michelle climbing an indoor wall with green, purple and pink holds, roped in with a harness': ['ハーネスとロープをつけて、緑や紫、ピンクのホールドがある室内の壁を登るミシェル', '雅齐系着安全带和绳索，攀爬布满绿色、紫色和粉色岩点的室内岩壁'],
+    'Looking down at a blue snowboard strapped on in fresh snow': ['新雪の上で、足につけた青いスノーボードを見下ろした写真', '俯拍新雪上脚下穿着的蓝色单板'],
     'A full-stack app for learning Japanese by reading. Click any word to look it up in context, and save it with one more click.': ['読んで日本語を学ぶフルスタックアプリ。単語をクリックすると文脈の中で意味を調べられ、もう一度クリックすると保存できます。', '一款通过阅读学习日语的全栈应用。点击任意单词即可在上下文中查词，再点一下就能保存。'],
     'Splits text into words and searches an indexed, 22K-entry JMdict dictionary': ['文章を単語に分け、索引付きの2万2千語のJMdict辞書を検索', '将文本切分成词，并检索带索引的2.2万词条JMdict词典'], 'Schedules flashcards with a pure-function, SM-2-style spaced-repetition system and an append-only review history': ['純粋関数で書いたSM-2風の間隔反復と、追記専用の復習履歴で単語カードを出題', '用纯函数实现的SM-2式间隔重复和只追加的复习记录来安排抽认卡'], 'Keeps data tidy with a normalized database and concurrency-safe unique constraints': ['正規化したデータベースと、同時実行に強い一意制約でデータを整理', '以规范化数据库和并发安全的唯一约束保持数据整洁'], 'Ships with 86 unit and integration tests, Playwright end-to-end tests, and GitHub Actions CI': ['86件の単体・結合テスト、PlaywrightのE2Eテスト、GitHub ActionsによるCI', '包含86个单元与集成测试、Playwright端到端测试和GitHub Actions持续集成'],
     'code on GitHub': ['GitHubでコードを見る', '在GitHub上看代码'], 'watch the demo': ['デモを見る', '观看演示'],
     'A 3D simulation where you steer a little boat around a harbor, from calm water to a full storm.': ['小さな船で港をめぐる3Dシミュレーション。おだやかな海から大嵐まで。', '驾驶小船环游港口的3D模拟，从风平浪静到狂风暴雨。'], 'Animates a 40,000-vertex ocean on the GPU with a 4-wave model, mirrored on the CPU for wave-height lookups': ['4つの波のモデルで4万頂点の海をGPU上で動かし、波の高さを調べるためCPUでも同じ計算を実行', '用四波模型在GPU上驱动4万顶点的海洋，并在CPU上同步计算以查询浪高'], 'GLSL water with half-resolution planar reflections, Fresnel blending, ripple distortion, and procedural foam': ['半解像度の平面反射、フレネル合成、さざ波のゆがみ、手続き的な泡を備えたGLSLの水面', 'GLSL水面：半分辨率平面反射、菲涅耳混合、涟漪扭曲和程序化泡沫'], 'Toon shading with anti-aliased light bands and rim lighting, plus a procedurally modeled 3D character': ['なめらかな光の帯とリムライトのトゥーンシェーディング、手続き的に作った3Dキャラクター', '带抗锯齿光带和边缘光的卡通渲染，以及程序化建模的3D角色'],
     'A 2D platformer about a cat bouncing up from the lab, through the sky, and into space.': ['研究室から空を抜け、宇宙まで跳ねていくネコの2Dアクションゲーム。', '一款2D平台游戏：小猫从实验室一路蹦过天空，跳进太空。'], 'Physics-based engine with real-time movement, camera tracking, and collision detection': ['リアルタイムの動き、カメラ追従、当たり判定を備えた物理ベースのエンジン', '基于物理的引擎，支持实时移动、镜头跟踪和碰撞检测'], 'Procedurally generated platforms that are guaranteed to be reachable': ['必ず届く位置に自動生成される足場', '程序化生成且保证可到达的平台'], 'A 600-particle pool with ring-buffer allocation, so no particles are allocated while you play': ['リングバッファ方式の600粒子プールで、プレイ中の粒子の割り当てはゼロ', '采用环形缓冲分配的600粒子池，游戏过程中不再分配粒子'],
     'An adaptation of the GamePigeon word game: a handful of scrambled letters, 60 seconds, and as many words as you can find.': ['GamePigeonのことば遊びをもとにしたゲーム。ばらばらの文字から、60秒でできるだけ多くの単語を見つけます。', '改编自GamePigeon的文字游戏：几个打乱的字母，60秒，尽可能多地找出单词。'], 'An interactive graphical interface with a live timer and score': ['タイマーと得点がリアルタイムで動くグラフィカルな画面', '带实时计时和计分的交互式图形界面'], 'Two modes, with 6 or 7 letters': ['6文字と7文字の2つのモード', '两种模式：6个或7个字母'], 'Leaderboards that save your best rounds': ['ベストスコアを残せるランキング', '可保存最佳成绩的排行榜'],
+    'Michelle in black, leaning back with a red sabre as red petals fly past': ['黒い衣装で赤いセイバーを持ち、赤い花びらの中で体をそらすミシェル', '身穿黑衣的雅齐手持红色军刀道具向后仰，红色花瓣飞舞'],
+    'Michelle performing in a blue lace costume with a white sabre, a teammate behind': ['青いレースの衣装で白いセイバーを持って演技するミシェルと、後ろの仲間', '雅齐身穿蓝色蕾丝服装、手持白色军刀道具表演，身后是一位队友'],
+    'Two friends on a stone wall taking a photo of the sunset over a city and bay': ['石垣に座り、街と湾に沈む夕日を撮る友だち二人', '两位朋友坐在石墙上，拍摄城市与海湾上的日落'],
+    'photo by @stacylee.media': ['撮影：@stacylee.media', '摄影：@stacylee.media'],
     'Main': ['メイン', '主导航'], 'Close': ['とじる', '关闭'], 'Language': ['言語', '语言'],
     'Shake the cherry blossom tree': ['桜の木をゆらす', '摇一摇樱花树'], 'Turn the cottage lights on': ['おうちの明かりをつける', '打开小屋的灯'], 'Wave to Michelle': ['ミシェルに手をふる', '向雅齐挥手'], 'Pet the little white dog': ['小さな白い犬をなでる', '摸摸小白狗']
   };
@@ -55,7 +76,8 @@
   function collect() {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) { const n = w.currentNode, en = tidy(n.data); if (en && !n.parentElement.closest('script,style,noscript,.lanterns,#hint,body [lang]')) nodes.push([n, en, n.data]); }
-    document.querySelectorAll('[aria-label]').forEach(e => { if (!e.closest('body [lang]')) attrs.push([e, e.getAttribute('aria-label')]); });
+    document.querySelectorAll('[aria-label]').forEach(e => { if (!e.closest('body [lang]')) attrs.push([e, e.getAttribute('aria-label'), 'aria-label']); });
+    document.querySelectorAll('img[alt]').forEach(e => attrs.push([e, e.alt, 'alt']));
   }
   function fonts(l) {
     if (!FONTS[l]) return Promise.resolve();
@@ -71,7 +93,7 @@
     const mine = ++turn; await fonts(l); if (mine !== turn) return false;
     lang = l; document.documentElement.lang = l; document.title = t('Michelle Yang');
     nodes.forEach(([n, en, raw]) => (n.data = l === 'en' ? raw : raw.match(/^\s*/)[0] + t(en) + raw.match(/\s*$/)[0]));
-    attrs.forEach(([e, en]) => e.setAttribute('aria-label', t(en)));
+    attrs.forEach(([e, en, k]) => e.setAttribute(k, t(en)));
     const name = document.getElementById('name'); name.hidden = !NAME[l];
     if (NAME[l]) { name.lang = l; name.firstElementChild.textContent = NAME[l]; }
     try { localStorage.setItem('lang', l); } catch {}

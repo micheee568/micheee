@@ -101,7 +101,7 @@
     });
     tooth(g, cv.width, cv.height);
     const desk = $('.desk'); $$('.plank', desk).forEach(e => e.remove()); const done = [];
-    $$('button', desk).forEach(b => {
+    $$('button:not(.view)', desk).filter(b => getComputedStyle(b).position !== 'absolute').forEach(b => {
       const i = $('i', b), y = b.offsetTop + i.offsetTop + i.offsetHeight; if (done.some(v => Math.abs(v - y) < 40)) return; done.push(y);
       const w = desk.clientWidth, c = cel(w, 30, k, p => { p.shape(`M4 2 L${w - 6} 0 L${w - 1} 21 L0 23Z`, { fill: '#e2b48e', hatch: '#a86e4c', h: { ang: 0.01, gap: 6, a: 0.4 }, w: 2.4 }); }, { variants: 1, seed: 90, pad: 4 }).frames[0];
       c.className = 'plank'; c.style.cssText = `top:${y - 15}px;left:-4px;width:${w + 8}px`; c.setAttribute('aria-hidden', 'true'); desk.append(c);
